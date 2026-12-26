@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The exponent in the polynomial Gowers inverse conjecture cannot be uniform in the prime"
+  description: >-
+    Green's Problem 56, “Bounds for the inverse theorem for Gowers norms,” contains the
+    Polynomial Gowers Inverse Conjecture. Green writes the exponent as O_s(1), depending
+    only on s. Formal Conjectures states this reading as green_56. It is false already
+    for s = 2. In a lower bound c δ^C for quadratic phase correlation, C must grow at
+    least as fast as a positive constant times log p. This holds even if c may depend
+    on the prime p. The written proof derives the rate from the exact values proved in Lean.
+    AI systems produced the answer and proofs.
+  # Human authors only. AI systems are disclosed under automation.
+  authors:
+    - "Chris Ozols"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chris Ozols"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B30"]
+
+sources:
+  - title: "The exponent cannot be uniform in the prime"
+    authors:
+      - "Chris Ozols"
+    id: "https://coldharvest.io/run/254"
+    type: other
+    relationship: formalizes
+    location: "ColdHarvest run 254, December 26, 2026"
+    note: >-
+      The run gives the answer and written proof. There is no paper. Searches through
+      December 26, 2026 found no earlier statement of this result. They were not exhaustive.
+      Specialists may know the result.
+  - title: "100 open problems"
+    authors:
+      - "Ben Green"
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.56"
+    type: other
+    relationship: background
+    location: "Problem 56, Bounds for the inverse theorem for Gowers norms"
+    note: >-
+      Green's 2023 update counts bounds with an exponent depending on the prime as
+      polynomially effective. He may well intend the fixed-prime version.
+  - title: "Formal Conjectures, Ben Green's Open Problem 56"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6/FormalConjectures/GreensOpenProblems/56.lean"
+    type: other
+    relationship: background
+    location: "Green56.green_56 and Green56.green_56.variants.fixed_prime"
+    note: >-
+      Source of the definitions and the statement negated here. The definitions include
+      the vector space and multiplicative derivative from the project's utilities.
+      The challenge and solution retain the Apache-2.0 notice.
+  - title: "Marton's Conjecture in abelian groups with bounded torsion"
+    authors:
+      - "W. T. Gowers"
+      - "Ben Green"
+      - "Freddie Manners"
+      - "Terence Tao"
+    id: "arXiv:2404.02244"
+    type: paper
+    relationship: background
+    location: "Corollary 1.2"
+    note: "For s = 2 and odd p the fixed-prime result is known with exponent O(p^3)."
+  - title: "An equivalence between inverse sumset theorems and inverse conjectures for the U^3 norm"
+    authors:
+      - "Ben Green"
+      - "Terence Tao"
+    id: "arXiv:0906.3100"
+    type: paper
+    relationship: background
+    location: "Lemma 2.2 and the argument that follows"
+    note: "The idea of encoding a map by characters is standard."
+
+status:
+  scope: >-
+    Lean proves the negation of green_56, the failure at s = 2 and the exact values for
+    the digit example. The logarithmic growth rate appears in the written proof only.
+    This does not settle the version where p is fixed before choosing C and C may depend
+    on p. Formal Conjectures lists that version for s ≥ 3 as green_56.variants.fixed_prime.
+    For s = 2 see Gowers, Green, Manners and Tao, arXiv:2404.02244. For s = 3 see Green
+    and Peluse, arXiv:2612.13906. For s ≥ 4 the fixed-prime question remains open.
+    The challenge leaves three proofs as sorry for the comparator.
+  sorry_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ColdHarvest.Green56.green_56_false"
+      file: "Solution/Green56.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/green_56.json"
+    - declaration: "ColdHarvest.Green56.green_56_s_two_false"
+      file: "Solution/Green56.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/green_56.json"
+    - declaration: "ColdHarvest.Green56.green_56_example"
+      file: "Solution/Green56.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/green_56.json"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Produced the answer and written proof in ColdHarvest run 254. Wrote the Lean
+        proof in Green56.lean. Also worked on the plain restatement and packaging.
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Worked with GPT-6.3 Astra on the plain restatement and packaging.
+  notes: "Chris Ozols directed the work. He is the human author and maintainer."
+
+fidelity:
+  divergences: >-
+    As in Formal Conjectures, a “form of degree s” means a polynomial of total degree
+    at most s. A constant term is allowed. The norm bound uses the 2^(s+1)-th power
+    of the norm and of δ. The constant in front may depend on s and p. The exponent
+    in green_56 may depend only on s. The written proof uses the exact values to
+    derive a logarithmic lower bound. Lean uses simpler inequalities from the same
+    values to rule out a uniform exponent.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    An agent compared the negated statement with the supplied Formal Conjectures text.
+    Lean built the proof and solution. The axiom check for each solution theorem
+    reported only propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "ColdHarvest.Green56"
+  statements:
+    - source: "Formal Conjectures, Green56.green_56"
+      lean: "ColdHarvest.Green56.green_56_false"
+      module: "Solution.Green56"
+      status: "proved"
+      note: "Exact negation of the statement with an exponent depending only on s."
+    - source: "Formal Conjectures, Green56.green_56 at s = 2"
+      lean: "ColdHarvest.Green56.green_56_s_two_false"
+      module: "Solution.Green56"
+      status: "proved"
+      note: "No single exponent works for every odd prime."
+    - source: "ColdHarvest run 254, the digit example"
+      lean: "ColdHarvest.Green56.green_56_example"
+      module: "Solution.Green56"
+      status: "proved"
+      note: >-
+        For every prime p ≥ 5 and m ≥ 1, digitFun is bounded by one. The theorem gives
+        the eighth power of its U³ norm and its maximum quadratic phase correlation.

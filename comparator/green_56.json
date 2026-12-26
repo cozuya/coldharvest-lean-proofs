@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.Green56",
+  "solution_module": "Solution.Green56",
+  "theorem_names": [
+    "ColdHarvest.Green56.green_56_false",
+    "ColdHarvest.Green56.green_56_s_two_false",
+    "ColdHarvest.Green56.green_56_example"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
