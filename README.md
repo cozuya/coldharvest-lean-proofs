@@ -6,6 +6,7 @@ same statements. The longer proof lives in its own module.
 | Problem | Statements | Solution | Proof | Metadata |
 | --- | --- | --- | --- | --- |
 | Ben Green, Problem 56 | [Challenge](Challenge/Green56.lean) | [Solution](Solution/Green56.lean) | [Green56.lean](Green56.lean) | [Palomar](metadata/green_56/formalization.yaml) |
+| Averages of clipped gradients | [Challenge](Challenge/Clipping.lean) | the same file as the proof | [Clipping.lean](Clipping.lean) | |
 
 ## Green's Problem 56
 
@@ -103,3 +104,26 @@ The definitions and conjecture come from the Formal Conjectures source linked ab
 The challenge and solution retain its license notice.
 
 **arXiv** math.CO, math.NT · **MSC 2020** 11B30 · **License** [Apache-2.0](LICENSE)
+
+## Averages of clipped gradients
+
+`ClippingUniversality.sharp_clipping_universality` in [Clipping.lean](Clipping.lean) is the main theorem of the
+paper *Averages of clipped gradients can follow any smooth vector field*.
+
+Take finitely many smooth functions on $\mathbb R^{d+k}$ whose average is $|z|^2/2$ and whose Hessians
+differ from the identity by at most $\rho < 1$. Shorten each gradient to length at most 1, average, and
+move against the result. If $k \ge 1$ and $\rho^2 > 4(d-1)(1-\rho)$, this motion can follow every smooth vector
+field on the unit ball of $\mathbb R^d \times \{0\}$, up to a constant change of speed: exactly with $8d$ smooth
+functions, and with arbitrarily small $C^1$ error with quadratic polynomials. Otherwise some fields can't be
+followed.
+
+The proof uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. Build it with
+
+```
+lake exe cache get
+lake build Clipping
+```
+
+The form of the condition in terms of condition numbers, the periodic orbits and the remarks of the paper are not
+part of the Lean proof. The question and the proof were found by AI systems (OpenAI GPT-6.3 Astra, with checks by Claude
+Opus 5.6).

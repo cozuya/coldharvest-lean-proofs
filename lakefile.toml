@@ -17,3 +17,6 @@ globs = ["Challenge.+"]
 [[lean_lib]]
 name = "Solution"
 globs = ["Solution.+"]
+
+[[lean_lib]]
+name = "Clipping"
