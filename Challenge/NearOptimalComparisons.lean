@@ -133,7 +133,7 @@ def unfinished (I : Jobs n) (completion : Fin n → ℝ) (t : ℝ) : ℕ :=
   (Finset.univ.filter fun j => I.release j ≤ t ∧ t < completion j).card
 
 /-- For every `ε` there is an online scheduler that is told nothing in advance, not even the number of
-jobs, asks for at most `C / ε ^ 2` comparisons per job, finishes all jobs, and at every time has at most
+jobs, asks for at most `C / ε ^ 2 * n` comparisons in total for `n` jobs, finishes all jobs, and at every time has at most
 `1 + ε` times as many unfinished jobs as any schedule made with full knowledge. So its total flow time
 is at most `1 + ε` times that of every schedule. The constant `C` is universal. -/
 theorem near_optimal :

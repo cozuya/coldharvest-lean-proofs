@@ -2828,7 +2828,7 @@ theorem const_le {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) :
   nlinarith
 
 /-- For every `ε` there is an online scheduler that is told nothing in advance, not even the number of
-jobs, asks for at most `C / ε ^ 2` comparisons per job, finishes all jobs, and at every time has at most
+jobs, asks for at most `C / ε ^ 2 * n` comparisons in total for `n` jobs, finishes all jobs, and at every time has at most
 `1 + ε` times as many unfinished jobs as any schedule made with full knowledge. So its total flow time
 is at most `1 + ε` times that of every schedule. The constant `C` is universal. -/
 theorem near_optimal :

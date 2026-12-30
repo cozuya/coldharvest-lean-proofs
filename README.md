@@ -12,10 +12,12 @@ same statements. The longer proof lives in its own module.
 | Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | [Paper](https://hexagonmath.org/2612.12520) |
 | When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
 | What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | [Paper](https://hexagonmath.org/2612.12619) |
-| When a small pilot can tell how large a study must be | [Challenge](Challenge/PilotStudies.lean) | the same file as the proof | [PilotStudies.lean](PilotStudies.lean) | |
+| When a small pilot can tell how large a study must be | [Challenge](Challenge/PilotStudies.lean) | the same file as the proof | [PilotStudies.lean](PilotStudies.lean) | [Paper](https://hexagonmath.org/2612.12669) |
 | Scheduling by comparisons: twice the number of jobs | [Challenge](Challenge/OnlineComparisons.lean) | the same file as the proof | [OnlineComparisons.lean](OnlineComparisons.lean) | |
 | Scheduling by comparisons: as close to the best as you like | [Challenge](Challenge/NearOptimalComparisons.lean) | the same file as the proof | [NearOptimalComparisons.lean](NearOptimalComparisons.lean) | |
 | Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | |
+| Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | |
+| Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | |
 
 ## Green's Problem 56
 
@@ -285,22 +287,64 @@ list, and also correct its bias.
   score is used for both, for every finite sample size, law, list of rules and learner. `deletion_bound`,
   `coverage_two_laws`, `estimate_inside` and `best_learner_exists` belong to it.
 - `reuse_short`, `split_long` and `reuse_beats_splitting`: on certain panels of nearly identical judges the expected length
-  of this interval is of order at most $1/n$, while every method that splits the $n$ trusted scores into a training part
-  and a correction part has expected length of order at least $1/\sqrt n$, on average over the hidden rules.
+  of this interval is of order at most $1/n$ if the learner picks a rule with the least total error and there are at least
+  $n^2$ cheap observations. Every honest split of the $n$ trusted scores into a training part and a correction part has
+  expected length of order at least $1/\sqrt n$, on average over the hidden rules. For every fixed rule $f$, an honest split
+  must cover $E_P[Y-f(Z)]+E_H[f(U)]$ at the stated confidence level for every pair of laws $P$, $H$ for which this sum lies
+  in $[0,1]$ (`HonestSplit` in the file).
 
 The first group follows from known ideas in a few lines. Build it with `lake build ReuseScores`.
 
-[A separate workflow](.github/workflows/new-questions.yml) builds the last nine proofs and runs the comparator on
+## Queues behind a slow station that keeps moving
+
+In [MovingBottleneck.lean](MovingBottleneck.lean), $\lfloor\rho n\rfloor$ particles sit in $n \ge 2$ queues. Every queue serves
+at rate 1 and sends the served particle to a uniformly chosen other queue, except one slow queue with rate $r < 1$. At rate
+$\mu_n$ a uniformly chosen queue becomes the slow one. Queue lengths are divided by $n$. For the limit, $\rho > r/(1-r)$ and
+$n\mu_n \to \lambda > 0$.
+
+- `finite_stationary_exists_unique`: the finite system has exactly one stationary law.
+- `epoch_regular`: between two moves of the slow queue the limit follows an explicit deterministic flow.
+- `equilibrium_exists_unique`: exactly one law is unchanged by a move of the slow queue followed by this flow for an
+  exponential time of rate $\lambda$.
+- `stationary_limit`: the scaled stationary laws converge to it, with convergence in the coordinatewise topology.
+- `persistent_condensates`: under this law the number of queues of positive scaled length is finite and at least one, and
+  every number $k \ge 1$ has positive probability. So several huge queues exist at the same time with positive probability.
+
+Build it with `lake build MovingBottleneck`.
+
+## Random walks on networks with very long links
+
+[LongLinks.lean](LongLinks.lean) is about long-range percolation on $\mathbb Z^d$ at the critical point: two points are linked
+independently with a probability that depends on their difference. An infinite critical cluster is obtained as a limit of
+size-biased clusters from below the critical point.
+
+- `susceptibility_limits`: such limits exist, and in every one of them the origin's cluster is infinite with finite degrees.
+- `volume_and_resistance`: if the critical cluster size $S$ satisfies $P(S \ge n) \le C/\sqrt n$, then in every limit the ball
+  of radius $r$ around the origin has volume (the sum of the degrees) between $r^2/L$ and $Lr^2$ except with probability of
+  order $1/L$, and the resistance from the origin to the outside of the ball is at least $r/L$ except with probability of
+  order $1/\sqrt L$.
+- `alexander_orbach`: under the same condition the return probability of the random walk at time $t$ is $t^{-2/3}$ up to powers of
+  $\log t$, almost surely. So the spectral dimension is 4/3.
+- `exact_long_range`: for the interaction $|x|^{-d-\alpha}$ with $\alpha > 0$ and $d > 3\alpha$ the condition holds, so the
+  spectral dimension is 4/3.
+
+Closely related work by T. Hutchcroft and L. Reeves, on the intrinsic geometry of critical long-range percolation clusters,
+was announced as in preparation before this proof was found. Build it with `lake build LongLinks`.
+
+[A separate workflow](.github/workflows/new-questions.yml) builds the last eleven proofs and runs the comparator on
 [network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
 [species_rescue.json](comparator/species_rescue.json), [hidden_mistakes.json](comparator/hidden_mistakes.json),
 [lost_lineages.json](comparator/lost_lineages.json), [pilot_studies.json](comparator/pilot_studies.json),
 [online_comparisons.json](comparator/online_comparisons.json),
-[near_optimal_comparisons.json](comparator/near_optimal_comparisons.json) and
-[reuse_scores.json](comparator/reuse_scores.json). All of them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+[near_optimal_comparisons.json](comparator/near_optimal_comparisons.json),
+[reuse_scores.json](comparator/reuse_scores.json), [moving_bottleneck.json](comparator/moving_bottleneck.json) and
+[long_links.json](comparator/long_links.json). All of them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, found these proofs. They also posed the questions, except the ones about
-scheduling and about human scores. These start from questions [tcs-2](https://after42.org/questions.html#q=tcs-2) and
-[statistics-3](https://after42.org/questions.html#q=statistics-3) of the AI system After42 (CC BY 4.0), see F. Nie et al.,
+AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, found these proofs, together with Claude Fable 5.2 for queues and long
+links. GPT-6.3 Astra and Claude Opus 5.6 also posed the questions, except the ones about
+scheduling, human scores, queues and long links. These start from questions
+[tcs-2](https://after42.org/questions.html#q=tcs-2), [statistics-3](https://after42.org/questions.html#q=statistics-3),
+[math-26](https://after42.org/questions.html#q=math-26) and [math-11](https://after42.org/questions.html#q=math-11) of the AI system After42 (CC BY 4.0), see F. Nie et al.,
 [Can AI Propose Interesting Research Questions?](https://after42.org/research/can-ai-propose-interesting-research-questions/),
 October 2026. GPT-6.3 Astra wrote the first two Lean proofs, and Claude Opus 5.6 wrote the
 others.

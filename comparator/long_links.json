@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.LongLinks",
+  "solution_module": "LongLinks",
+  "theorem_names": [
+    "LongLinks.susceptibility_limits",
+    "LongLinks.volume_and_resistance",
+    "LongLinks.alexander_orbach",
+    "LongLinks.exact_long_range"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

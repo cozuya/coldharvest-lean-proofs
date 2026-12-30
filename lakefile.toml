@@ -50,3 +50,9 @@ name = "ReuseScores"
 
 [[lean_lib]]
 name = "NearOptimalComparisons"
+
+[[lean_lib]]
+name = "MovingBottleneck"
+
+[[lean_lib]]
+name = "LongLinks"

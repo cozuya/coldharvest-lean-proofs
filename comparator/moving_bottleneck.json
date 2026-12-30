@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.MovingBottleneck",
+  "solution_module": "MovingBottleneck",
+  "theorem_names": [
+    "MovingBottleneck.finite_stationary_exists_unique",
+    "MovingBottleneck.epoch_regular",
+    "MovingBottleneck.equilibrium_exists_unique",
+    "MovingBottleneck.stationary_limit",
+    "MovingBottleneck.persistent_condensates"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
