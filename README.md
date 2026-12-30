@@ -7,10 +7,10 @@ same statements. The longer proof lives in its own module.
 | --- | --- | --- | --- | --- |
 | Ben Green, Problem 56 | [Challenge](Challenge/Green56.lean) | [Solution](Solution/Green56.lean) | [Green56.lean](Green56.lean) | [Palomar](metadata/green_56/formalization.yaml) |
 | Averages of clipped gradients | [Challenge](Challenge/Clipping.lean) | the same file as the proof | [Clipping.lean](Clipping.lean) | [Paper](https://hexagonmath.org/2612.11870) |
-| How much a share in a resistor network can change | [Challenge](Challenge/NetworkShare.lean) | the same file as the proof | [NetworkShare.lean](NetworkShare.lean) | below |
-| Family resemblance that genes can't produce | [Challenge](Challenge/Heredity.lean) | the same file as the proof | [Heredity.lean](Heredity.lean) | below |
-| Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | below |
-| When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | below |
+| How much a share in a resistor network can change | [Challenge](Challenge/NetworkShare.lean) | the same file as the proof | [NetworkShare.lean](NetworkShare.lean) | [Paper](https://hexagonmath.org/2612.12518) |
+| Family resemblance that genes can't produce | [Challenge](Challenge/Heredity.lean) | the same file as the proof | [Heredity.lean](Heredity.lean) | [Paper](https://hexagonmath.org/2612.12519) |
+| Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | [Paper](https://hexagonmath.org/2612.12520) |
+| When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
 
 ## Green's Problem 56
 
