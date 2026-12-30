@@ -20,3 +20,6 @@ globs = ["Solution.+"]
 
 [[lean_lib]]
 name = "Clipping"
+
+[[lean_lib]]
+name = "ClippingCycles"

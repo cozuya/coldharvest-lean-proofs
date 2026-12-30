@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.Clipping",
+  "solution_module": "Clipping",
+  "theorem_names": [
+    "ClippingUniversality.sharp_clipping_universality"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

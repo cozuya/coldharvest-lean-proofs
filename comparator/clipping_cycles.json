@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.ClippingCycles",
+  "solution_module": "ClippingCycles",
+  "theorem_names": [
+    "ClippingCycles.no_cycles_below_threshold",
+    "ClippingCycles.no_cycles_condition_number"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

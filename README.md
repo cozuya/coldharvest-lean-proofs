@@ -124,6 +124,26 @@ lake exe cache get
 lake build Clipping
 ```
 
-The form of the condition in terms of condition numbers, the periodic orbits and the remarks of the paper are not
-part of the Lean proof. The question and the proof were found by AI systems (OpenAI GPT-6.3 Astra, with checks by Claude
-Opus 5.6).
+The form of the condition in terms of condition numbers is not part of the Lean proof.
+
+[A separate workflow](.github/workflows/clipping.yml) builds this proof and the next one and runs the comparator on
+[clipping.json](comparator/clipping.json) and [clipping_cycles.json](comparator/clipping_cycles.json), against the
+statements in [Challenge/Clipping.lean](Challenge/Clipping.lean) and
+[Challenge/ClippingCycles.lean](Challenge/ClippingCycles.lean).
+
+### No cycles below the threshold
+
+[ClippingCycles.lean](ClippingCycles.lean) has two theorems from Section 3 of the same paper.
+
+- `ClippingCycles.no_cycles_below_threshold`: if $n \le 2$ or $\rho \le 2\sqrt2 - 2$, the motion in $\mathbb R^n$ has no
+  nonconstant periodic orbit.
+- `ClippingCycles.no_cycles_condition_number`: the same without any condition on the average, for functions that are
+  strongly convex with a common constant and whose Hessians have condition numbers at most $\kappa$, if $n \le 2$ or
+  $\kappa < 5 + 4\sqrt2$.
+
+Build it with `lake build ClippingCycles`. The converse is not part of the Lean proof: the paper shows that for $n \ge 3$
+and $\rho > 2\sqrt2 - 2$ six quadratic polynomials can give an attracting periodic orbit. The remaining remarks of the
+paper are not formalized either.
+
+The questions and the proofs, including both Lean proofs, were found by an AI system, OpenAI GPT-6.3 Astra, with
+checks by Claude Opus 5.6.
