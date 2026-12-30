@@ -3,10 +3,10 @@
 Each result has a short challenge file that imports only Mathlib. The solution proves the
 same statements. The longer proof lives in its own module.
 
-| Problem | Statements | Solution | Proof | Metadata |
+| Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
 | Ben Green, Problem 56 | [Challenge](Challenge/Green56.lean) | [Solution](Solution/Green56.lean) | [Green56.lean](Green56.lean) | [Palomar](metadata/green_56/formalization.yaml) |
-| Averages of clipped gradients | [Challenge](Challenge/Clipping.lean) | the same file as the proof | [Clipping.lean](Clipping.lean) | |
+| Averages of clipped gradients | [Challenge](Challenge/Clipping.lean) | the same file as the proof | [Clipping.lean](Clipping.lean) | [Paper](https://hexagonmath.org/2612.11870) |
 
 ## Green's Problem 56
 
@@ -108,7 +108,7 @@ The challenge and solution retain its license notice.
 ## Averages of clipped gradients
 
 `ClippingUniversality.sharp_clipping_universality` in [Clipping.lean](Clipping.lean) is the main theorem of the
-paper *Averages of clipped gradients can follow any smooth vector field*.
+paper [*Averages of clipped gradients can follow any smooth vector field*](https://hexagonmath.org/2612.11870).
 
 Take finitely many smooth functions on $\mathbb R^{d+k}$ whose average is $|z|^2/2$ and whose Hessians
 differ from the identity by at most $\rho < 1$. Shorten each gradient to length at most 1, average, and
