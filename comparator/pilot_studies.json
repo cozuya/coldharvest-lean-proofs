@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.PilotStudies",
+  "solution_module": "PilotStudies",
+  "theorem_names": [
+    "PilotStudies.signs_needed_exists",
+    "PilotStudies.signs_needed_size",
+    "PilotStudies.below_line",
+    "PilotStudies.below_line_sharp",
+    "PilotStudies.above_line",
+    "PilotStudies.above_line_enough",
+    "PilotStudies.on_line",
+    "PilotStudies.on_line_sharp",
+    "PilotStudies.dividing_line",
+    "PilotStudies.threshold_needed_exists",
+    "PilotStudies.forecast_dearer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

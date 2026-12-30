@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.OnlineComparisons",
+  "solution_module": "OnlineComparisons",
+  "theorem_names": [
+    "OnlineComparisons.play_is_schedule",
+    "OnlineComparisons.linear_comparisons_suffice"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

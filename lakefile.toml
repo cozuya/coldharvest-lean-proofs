@@ -38,3 +38,15 @@ name = "HiddenMistakes"
 
 [[lean_lib]]
 name = "LostLineages"
+
+[[lean_lib]]
+name = "OnlineComparisons"
+
+[[lean_lib]]
+name = "PilotStudies"
+
+[[lean_lib]]
+name = "ReuseScores"
+
+[[lean_lib]]
+name = "NearOptimalComparisons"

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.NearOptimalComparisons",
+  "solution_module": "NearOptimalComparisons",
+  "theorem_names": [
+    "NearOptimalComparisons.play_is_schedule",
+    "NearOptimalComparisons.near_optimal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge.ReuseScores",
+  "solution_module": "ReuseScores",
+  "theorem_names": [
+    "ReuseScores.deletion_bound",
+    "ReuseScores.coverage",
+    "ReuseScores.coverage_two_laws",
+    "ReuseScores.estimate_inside",
+    "ReuseScores.best_learner_exists",
+    "ReuseScores.reuse_short",
+    "ReuseScores.split_long",
+    "ReuseScores.reuse_beats_splitting"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

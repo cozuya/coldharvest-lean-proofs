@@ -11,7 +11,11 @@ same statements. The longer proof lives in its own module.
 | Family resemblance that genes can't produce | [Challenge](Challenge/Heredity.lean) | the same file as the proof | [Heredity.lean](Heredity.lean) | [Paper](https://hexagonmath.org/2612.12519) |
 | Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | [Paper](https://hexagonmath.org/2612.12520) |
 | When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
-| What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | |
+| What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | [Paper](https://hexagonmath.org/2612.12619) |
+| When a small pilot can tell how large a study must be | [Challenge](Challenge/PilotStudies.lean) | the same file as the proof | [PilotStudies.lean](PilotStudies.lean) | |
+| Scheduling by comparisons: twice the number of jobs | [Challenge](Challenge/OnlineComparisons.lean) | the same file as the proof | [OnlineComparisons.lean](OnlineComparisons.lean) | |
+| Scheduling by comparisons: as close to the best as you like | [Challenge](Challenge/NearOptimalComparisons.lean) | the same file as the proof | [NearOptimalComparisons.lean](NearOptimalComparisons.lean) | |
+| Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | |
 
 ## Green's Problem 56
 
@@ -238,10 +242,65 @@ The law of the tree is defined by these equations. No random process is construc
 
 Build it with `lake build LostLineages`.
 
-[A separate workflow](.github/workflows/new-questions.yml) builds the last five proofs and runs the comparator on
-[network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
-[species_rescue.json](comparator/species_rescue.json), [hidden_mistakes.json](comparator/hidden_mistakes.json) and
-[lost_lineages.json](comparator/lost_lineages.json). All of them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+## When a small pilot can tell how large a study must be
 
-AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, posed these questions and found the proofs. GPT-6.3 Astra wrote the
-first two Lean proofs, and Claude Opus 5.6 wrote the last three.
+[PilotStudies.lean](PilotStudies.lean) is about a study that measures $d$ effects at once, with one noisy reading of each
+effect in every round, and that is finished when all signs are right with probability 90%. The effects have sizes between
+$r$ and $Br$, and within one truth the largest is at most $H$ times the smallest. A pilot forecasts within a factor $C > 1$
+if its number is, with probability at least 90%, at least the needed size and at most $C$ times that size.
+
+- `dividing_line`: for $1 \le H \le B$, a pilot that costs a vanishing share of the study can do this if and only if
+  $H^2 \le C$.
+- `signs_needed_size`: the study needs about $\log d / r^2$ rounds.
+- `below_line`, `below_line_sharp`, `above_line`, `above_line_enough`, `on_line` and `on_line_sharp`: the order of the
+  pilot's size for $H^2 < C$, $H^2 > C$ and $H^2 = C$.
+- `forecast_dearer`: for another task, estimating all effects by thresholding, there are two scenarios such that 16 rounds
+  are enough for the study in the first one, while a pilot that forecasts reliably in both needs about $\sqrt d$ rounds.
+- `signs_needed_exists` and `threshold_needed_exists`: the needed sizes exist.
+
+Build it with `lake build PilotStudies`.
+
+## Scheduling jobs of unknown length by comparisons
+
+Jobs arrive over time on one machine. The scheduler doesn't know their lengths, may interrupt them, and may ask which of
+two present jobs has less work left. The total flow time is the sum over the jobs of the time from arrival to completion.
+
+- `NearOptimalComparisons.near_optimal` in [NearOptimalComparisons.lean](NearOptimalComparisons.lean): there is a constant
+  $C$ such that for every $0 < \varepsilon \le 1$ one scheduler, which isn't told the number of jobs, asks at most
+  $Cn/\varepsilon^2$ questions for $n$ jobs, and at every moment has at most $1+\varepsilon$ times as many unfinished jobs as
+  any schedule made with full knowledge. So its total flow time is at most $1+\varepsilon$ times the best.
+- `OnlineComparisons.linear_comparisons_suffice` in [OnlineComparisons.lean](OnlineComparisons.lean): a simpler scheduler,
+  which is told $n$, asks at most $2n$ questions, and its total flow time is at most 19 times the best.
+- `play_is_schedule` in both files: what the scheduler does is a schedule in the usual sense.
+
+Build them with `lake build NearOptimalComparisons OnlineComparisons`.
+
+## Using every human score twice
+
+In [ReuseScores.lean](ReuseScores.lean) a small sample has a trusted score and the scores of several automatic judges, and a
+large cheap sample has only the judges' scores. The trusted scores train a rule that combines the judges, one from a finite
+list, and also correct its bias.
+
+- `coverage`: an interval for the mean trusted score that holds with probability at least $1-\alpha$ although every trusted
+  score is used for both, for every finite sample size, law, list of rules and learner. `deletion_bound`,
+  `coverage_two_laws`, `estimate_inside` and `best_learner_exists` belong to it.
+- `reuse_short`, `split_long` and `reuse_beats_splitting`: on certain panels of nearly identical judges the expected length
+  of this interval is of order at most $1/n$, while every method that splits the $n$ trusted scores into a training part
+  and a correction part has expected length of order at least $1/\sqrt n$, on average over the hidden rules.
+
+The first group follows from known ideas in a few lines. Build it with `lake build ReuseScores`.
+
+[A separate workflow](.github/workflows/new-questions.yml) builds the last nine proofs and runs the comparator on
+[network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
+[species_rescue.json](comparator/species_rescue.json), [hidden_mistakes.json](comparator/hidden_mistakes.json),
+[lost_lineages.json](comparator/lost_lineages.json), [pilot_studies.json](comparator/pilot_studies.json),
+[online_comparisons.json](comparator/online_comparisons.json),
+[near_optimal_comparisons.json](comparator/near_optimal_comparisons.json) and
+[reuse_scores.json](comparator/reuse_scores.json). All of them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, found these proofs. They also posed the questions, except the ones about
+scheduling and about human scores. These start from questions [tcs-2](https://after42.org/questions.html#q=tcs-2) and
+[statistics-3](https://after42.org/questions.html#q=statistics-3) of the AI system After42 (CC BY 4.0), see F. Nie et al.,
+[Can AI Propose Interesting Research Questions?](https://after42.org/research/can-ai-propose-interesting-research-questions/),
+October 2026. GPT-6.3 Astra wrote the first two Lean proofs, and Claude Opus 5.6 wrote the
+others.
