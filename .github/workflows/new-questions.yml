@@ -26,10 +26,11 @@ jobs:
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build: true
-          build-args: NetworkShare Heredity SpeciesRescue HiddenMistakes Challenge.NetworkShare Challenge.Heredity Challenge.SpeciesRescue Challenge.HiddenMistakes
+          build-args: NetworkShare Heredity SpeciesRescue HiddenMistakes LostLineages Challenge.NetworkShare Challenge.Heredity Challenge.SpeciesRescue Challenge.HiddenMistakes Challenge.LostLineages
           test: false
           lint: false
       - run: scripts/comparator.sh comparator/network_share.json
       - run: scripts/comparator.sh comparator/heredity.json
       - run: scripts/comparator.sh comparator/species_rescue.json
       - run: scripts/comparator.sh comparator/hidden_mistakes.json
+      - run: scripts/comparator.sh comparator/lost_lineages.json

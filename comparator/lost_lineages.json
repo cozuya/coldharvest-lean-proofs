@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.LostLineages",
+  "solution_module": "LostLineages",
+  "theorem_names": [
+    "LostLineages.extinction_exists",
+    "LostLineages.likelihood_exists",
+    "LostLineages.same_law_iff",
+    "LostLineages.all_histories",
+    "LostLineages.history_unique",
+    "LostLineages.any_composition",
+    "LostLineages.cycle_products",
+    "LostLineages.equal_splitting",
+    "LostLineages.reversal_example",
+    "LostLineages.hazard_threshold",
+    "LostLineages.hazard_sharp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -11,6 +11,7 @@ same statements. The longer proof lives in its own module.
 | Family resemblance that genes can't produce | [Challenge](Challenge/Heredity.lean) | the same file as the proof | [Heredity.lean](Heredity.lean) | [Paper](https://hexagonmath.org/2612.12519) |
 | Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | [Paper](https://hexagonmath.org/2612.12520) |
 | When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
+| What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | |
 
 ## Green's Problem 56
 
@@ -217,10 +218,30 @@ both.
 
 Build it with `lake build HiddenMistakes`.
 
-[A separate workflow](.github/workflows/new-questions.yml) builds the last four proofs and runs the comparator on
+## What the tree of survivors determines
+
+[LostLineages.lean](LostLineages.lean) is about lineages that split, die and switch between finitely many states, at rates
+that depend on the state and on the time before the present. We see only the family tree of the living descendants of one
+founder, with their present states.
+
+- `same_law_iff`: two such models give the same law of this tree if and only if the founder has the same chance of living
+  descendants and the rates seen on the tree agree at every age.
+- `all_histories` and `history_unique`: all models with the same law, given by the odds that a lineage is lost.
+- `any_composition`: at one past age these odds can be in any given positive proportions, if they are small enough and the
+  founder can fail to have living descendants.
+- `cycle_products` and `equal_splitting`: two things that don't change between such models.
+- `reversal_example`: two models with the same law and opposite directions of change.
+- `hazard_threshold` and `hazard_sharp`: how much extra death is needed to hide the direction, with the best constant.
+- `extinction_exists` and `likelihood_exists`: the equations that define the law have exactly one solution.
+
+The law of the tree is defined by these equations. No random process is constructed in Lean.
+
+Build it with `lake build LostLineages`.
+
+[A separate workflow](.github/workflows/new-questions.yml) builds the last five proofs and runs the comparator on
 [network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
-[species_rescue.json](comparator/species_rescue.json) and [hidden_mistakes.json](comparator/hidden_mistakes.json). All of
-them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+[species_rescue.json](comparator/species_rescue.json), [hidden_mistakes.json](comparator/hidden_mistakes.json) and
+[lost_lineages.json](comparator/lost_lineages.json). All of them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, posed these questions and found the proofs. GPT-6.3 Astra wrote the
-first two Lean proofs, and Claude Opus 5.6 wrote the last two.
+first two Lean proofs, and Claude Opus 5.6 wrote the last three.

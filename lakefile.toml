@@ -35,3 +35,6 @@ name = "SpeciesRescue"
 
 [[lean_lib]]
 name = "HiddenMistakes"
+
+[[lean_lib]]
+name = "LostLineages"
