@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.HiddenMistakes",
+  "solution_module": "HiddenMistakes",
+  "theorem_names": [
+    "HiddenMistakes.hidden_iff",
+    "HiddenMistakes.three_suffice",
+    "HiddenMistakes.uniform_detection",
+    "HiddenMistakes.rescale_payoffs",
+    "HiddenMistakes.power_obstruction",
+    "HiddenMistakes.power_representation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

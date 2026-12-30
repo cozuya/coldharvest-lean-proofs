@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.Heredity",
+  "solution_module": "Heredity",
+  "theorem_names": [
+    "Heredity.genes_cannot_copy_traits",
+    "Heredity.parent_child_can_beat_siblings",
+    "Heredity.siblings_at_least_parent_child"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

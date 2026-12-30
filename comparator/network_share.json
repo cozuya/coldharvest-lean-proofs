@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge.NetworkShare",
+  "solution_module": "NetworkShare",
+  "theorem_names": [
+    "NetworkShare.potential_exists_unique",
+    "NetworkShare.share_basics",
+    "NetworkShare.share_comparison",
+    "NetworkShare.share_comparison_short_routes",
+    "NetworkShare.exact_realization",
+    "NetworkShare.approximate_realization",
+    "NetworkShare.lower_bound_is_sharp",
+    "NetworkShare.half_stays_above_one_seventh"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

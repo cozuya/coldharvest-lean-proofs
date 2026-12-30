@@ -7,6 +7,10 @@ same statements. The longer proof lives in its own module.
 | --- | --- | --- | --- | --- |
 | Ben Green, Problem 56 | [Challenge](Challenge/Green56.lean) | [Solution](Solution/Green56.lean) | [Green56.lean](Green56.lean) | [Palomar](metadata/green_56/formalization.yaml) |
 | Averages of clipped gradients | [Challenge](Challenge/Clipping.lean) | the same file as the proof | [Clipping.lean](Clipping.lean) | [Paper](https://hexagonmath.org/2612.11870) |
+| How much a share in a resistor network can change | [Challenge](Challenge/NetworkShare.lean) | the same file as the proof | [NetworkShare.lean](NetworkShare.lean) | below |
+| Family resemblance that genes can't produce | [Challenge](Challenge/Heredity.lean) | the same file as the proof | [Heredity.lean](Heredity.lean) | below |
+| Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | below |
+| When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | below |
 
 ## Green's Problem 56
 
@@ -147,3 +151,76 @@ paper are not formalized either.
 
 The questions and the proofs, including both Lean proofs, were found by an AI system, OpenAI GPT-6.3 Astra, with
 checks by Claude Opus 5.6.
+
+## How much a share in a resistor network can change
+
+Take a finite connected network of resistors, two terminals $A$ and $B$, and some more terminals. Let $p$ be
+the geometric mean of two probabilities for the random walk on the network: that the walk from $A$ meets $B$
+before any other terminal, and the same from $B$ to $A$. Put $d = \operatorname{arcosh}(1/p)$.
+[NetworkShare.lean](NetworkShare.lean) proves:
+
+- `share_comparison`: if every conductance changes by at most a factor $K$, then $d$ changes by at most a factor $K$,
+  for every network.
+- `share_comparison_short_routes`: if no route from $A$ to $B$ has more than $N$ links, the same holds for $\sinh(d/(2N))$.
+- `exact_realization` and `approximate_realization`: for any finite family of networks nothing better is true.
+- `lower_bound_is_sharp` and `half_stays_above_one_seventh`: the bound can't be improved, and for $K = 2$ a share of
+  $1/2$ stays above $1/7$.
+- `potential_exists_unique` and `share_basics`: the definitions make sense.
+
+The bounds are for $0 < p < 1$ and for networks with the same links. Build it with `lake build NetworkShare`.
+
+## Family resemblance that genes can't produce
+
+[Heredity.lean](Heredity.lean) is about finite Mendelian models of a yes/no trait: any number of genes and versions,
+any linkage, any interaction between genes, and chance in development, with random mating, genes that are independent in
+the population, and no shared environment or selection.
+
+- `genes_cannot_copy_traits`: suppose each child has the trait with a chance that depends only on which of its parents
+  have it, independently for two siblings, and that this chance isn't constant. Then the probabilities for two parents and
+  two children stay a fixed distance away from those of every Mendelian model, however many genes it has.
+- `parent_child_can_beat_siblings`: in some model parent and child both have the trait more often than two siblings do.
+- `siblings_at_least_parent_child`: this can't happen if it doesn't matter which versions lie on the same strand.
+
+Build it with `lake build Heredity`.
+
+## Keeping every species in a neutral community
+
+[SpeciesRescue.lean](SpeciesRescue.lean) is about a closed community of $N$ individuals and $S$ species in which a random
+individual dies in each step and a random parent fills the place (the neutral Moran model). A rule may give the place to
+another species. Its cost is the long-run average of the total variation distance to the fair lottery, given the past and
+the victim. A rule is safe if no species is ever lost.
+
+- `finite_lower` and `long_lower`: a lower bound for the cost of every safe rule, for all $N$ and $S$.
+- `guard_exact` and `one_in_thousand`: the exact cost of the rule that acts only when a species would lose its last
+  individual, and that this cost is below $1/1000$ if $N \ge 145\,S$.
+- `comparison` and `uniform_limit`: the least cost is asymptotic to $(S-1)/(N\log(N/S))$ as $N/S \to \infty$, uniformly in $S$.
+- `sample_protection`, `fixed_sample` and `unrestricted_sample`: the same question for rules without memory that see only
+  $k$ random survivors.
+
+Build it with `lake build SpeciesRescue`.
+
+## When wrong starting odds show in a person's choices
+
+[HiddenMistakes.lean](HiddenMistakes.lean) is about a person who starts from wrong probabilities for finitely many states
+and otherwise reasons correctly. An observer knows the payoffs and the true probabilities, can give the person clues, and
+sees a record of the choice. Two states are linked if two neighboring best plans with different records pay differently in
+both.
+
+- `hidden_iff`: no clue exposes the mistake if and only if the ratio of believed to true probability is constant on each
+  group of linked states.
+- `three_suffice`: otherwise a clue with three messages exposes it.
+- `uniform_detection`: if the person can buy a test at the same price in every state, then, except for finitely many
+  prices, one clue exposes all mistakes of at least a given size by how often the test is bought.
+- `rescale_payoffs`: if the payoffs are unknown and may depend on the state, choices alone can't show the mistake. This
+  was known.
+- `power_obstruction` and `power_representation`: similar statements for people who over- or under-react to evidence.
+
+Build it with `lake build HiddenMistakes`.
+
+[A separate workflow](.github/workflows/new-questions.yml) builds the last four proofs and runs the comparator on
+[network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
+[species_rescue.json](comparator/species_rescue.json) and [hidden_mistakes.json](comparator/hidden_mistakes.json). All of
+them use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+AI systems, OpenAI GPT-6.3 Astra and Claude Opus 5.6, posed these questions and found the proofs. GPT-6.3 Astra wrote the
+first two Lean proofs, and Claude Opus 5.6 wrote the last two.

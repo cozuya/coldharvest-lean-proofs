@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge.SpeciesRescue",
+  "solution_module": "SpeciesRescue",
+  "theorem_names": [
+    "SpeciesRescue.finite_lower",
+    "SpeciesRescue.long_lower",
+    "SpeciesRescue.guard_exact",
+    "SpeciesRescue.one_in_thousand",
+    "SpeciesRescue.comparison",
+    "SpeciesRescue.uniform_limit",
+    "SpeciesRescue.sample_protection",
+    "SpeciesRescue.fixed_sample",
+    "SpeciesRescue.unrestricted_sample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

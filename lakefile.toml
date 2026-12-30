@@ -23,3 +23,15 @@ name = "Clipping"
 
 [[lean_lib]]
 name = "ClippingCycles"
+
+[[lean_lib]]
+name = "NetworkShare"
+
+[[lean_lib]]
+name = "Heredity"
+
+[[lean_lib]]
+name = "SpeciesRescue"
+
+[[lean_lib]]
+name = "HiddenMistakes"

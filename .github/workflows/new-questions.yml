@@ -1,0 +1,35 @@
+# Build the proofs for the questions that AI systems posed and judge them with the pinned toolchain's
+# comparator, as in clipping.yml.
+name: Check the proofs for questions posed by AI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  new-questions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install bubblewrap and allow it to make a sandbox
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          build: true
+          build-args: NetworkShare Heredity SpeciesRescue HiddenMistakes Challenge.NetworkShare Challenge.Heredity Challenge.SpeciesRescue Challenge.HiddenMistakes
+          test: false
+          lint: false
+      - run: scripts/comparator.sh comparator/network_share.json
+      - run: scripts/comparator.sh comparator/heredity.json
+      - run: scripts/comparator.sh comparator/species_rescue.json
+      - run: scripts/comparator.sh comparator/hidden_mistakes.json
