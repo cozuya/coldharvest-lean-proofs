@@ -107,3 +107,6 @@ name = "QuakeMoments"
 
 [[lean_lib]]
 name = "WeakFieldMeans"
+
+[[lean_lib]]
+name = "QuakeCurves"

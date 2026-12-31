@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.QuakeCurves",
+  "solution_module": "QuakeCurves",
+  "theorem_names": [
+    "QuakeCurves.identify_of_bounded_variation",
+    "QuakeCurves.bounded_variation_of_antitone",
+    "QuakeCurves.identify_of_log_convex",
+    "QuakeCurves.standard_curves",
+    "QuakeCurves.identify_of_starts_from_zero",
+    "QuakeCurves.starts_from_zero_of_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

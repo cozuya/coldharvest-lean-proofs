@@ -26,7 +26,7 @@ jobs:
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build: true
-          build-args: LostRecords WeakFieldExpansion QuakeTiming QuakeMoments WeakFieldMeans Challenge.LostRecords Challenge.WeakFieldExpansion Challenge.QuakeTiming Challenge.QuakeMoments Challenge.WeakFieldMeans
+          build-args: LostRecords WeakFieldExpansion QuakeTiming QuakeMoments WeakFieldMeans QuakeCurves Challenge.LostRecords Challenge.WeakFieldExpansion Challenge.QuakeTiming Challenge.QuakeMoments Challenge.WeakFieldMeans Challenge.QuakeCurves
           test: false
           lint: false
       - run: scripts/comparator.sh comparator/lost_records.json
@@ -34,3 +34,4 @@ jobs:
       - run: scripts/comparator.sh comparator/quake_timing.json
       - run: scripts/comparator.sh comparator/quake_moments.json
       - run: scripts/comparator.sh comparator/weak_field_means.json
+      - run: scripts/comparator.sh comparator/quake_curves.json

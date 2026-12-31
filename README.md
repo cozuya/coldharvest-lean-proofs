@@ -2,8 +2,8 @@
 
 Each result has a short challenge file that imports only Mathlib. The solution proves the
 same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`,
-`FewLines.lean`, `QuakeMoments.lean` and `WeakFieldMeans.lean` also import the modules `LostLineages`, `FamilyLines`,
-`QuakeTiming` and `WeakFieldExpansion`, for the definitions.)
+`FewLines.lean`, `QuakeMoments.lean`, `QuakeCurves.lean` and `WeakFieldMeans.lean` also import the modules `LostLineages`,
+`FamilyLines`, `QuakeTiming`, `QuakeMoments` and `WeakFieldExpansion`, for the definitions.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ same statements. The longer proof lives in its own module. (The challenge files 
 | How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | [Paper](https://hexagonmath.org/2612.13534) |
 | How much of that shift is left without the uniform part | [Challenge](Challenge/WeakFieldMeans.lean) | the same file as the proof | [WeakFieldMeans.lean](WeakFieldMeans.lean) | [Paper](https://hexagonmath.org/2612.13534) |
 | Telling background earthquakes from aftershocks by the times alone | [Challenge](Challenge/QuakeMoments.lean) | the same file as the proof | [QuakeMoments.lean](QuakeMoments.lean) | [Paper](https://hexagonmath.org/2612.13547) |
+| The same for regular triggering curves, with far weaker conditions | [Challenge](Challenge/QuakeCurves.lean) | the same file as the proof | [QuakeCurves.lean](QuakeCurves.lean) | [Paper](https://hexagonmath.org/2612.13547) |
 | The same with a background that never goes quiet | [Challenge](Challenge/QuakeTiming.lean) | the same file as the proof | [QuakeTiming.lean](QuakeTiming.lean) | [Paper](https://hexagonmath.org/2612.13547) |
 
 ## Green's Problem 56
@@ -678,3 +679,18 @@ GPT-6.3 Astra asked the question, GPT-6.3 Astra and Claude Opus 5.6 found the re
 closest earlier work we know is by [Petrillo](https://arxiv.org/abs/2612.26908), who shows when a self-triggering process has the same law
 as one driven by a hidden rate alone, and by [Kresin, Tang, Baeumer and Wang](https://arxiv.org/abs/2605.13004).
 Build them with `lake build QuakeTiming QuakeMoments`.
+
+[QuakeCurves.lean](QuakeCurves.lean) goes on from these two files, with the same model and definitions, and needs much less of the background
+if the triggering curve is regular. In the first two, the two conditions may hold in different models.
+
+- `identify_of_log_convex`: if one of the two curves is positive with convex logarithm at positive delays, a finite third moment of
+  one background rate is enough for everything that `identify` gives. By `standard_curves` this covers the two usual curves for aftershocks,
+  exponential and modified Omori.
+- `identify_of_bounded_variation`: if one of the two curves has bounded variation, a finite eleventh moment is enough. By
+  `bounded_variation_of_antitone` this covers every curve that never increases.
+- `identify_of_starts_from_zero`: if there is triggering but its curve tends to zero at zero delay (`starts_from_zero_of_limit`), nothing
+  beyond the finite mean is needed, and the background doesn't have to look the same forward and backward in time.
+
+GPT-6.3 Astra found these results, with the third moment for exponential and Omori curves. Claude Opus 5.6 checked
+them, extended the third moment to curves with convex logarithm and wrote the formal statement. GPT-6.3 Astra wrote the Lean proofs.
+Build it with `lake build QuakeCurves`.
