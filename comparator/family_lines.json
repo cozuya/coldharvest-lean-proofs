@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.FamilyLines",
+  "solution_module": "FamilyLines",
+  "theorem_names": [
+    "FamilyLines.histories_exist",
+    "FamilyLines.evolution_well_posed",
+    "FamilyLines.total_identified",
+    "FamilyLines.reached_identified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

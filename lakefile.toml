@@ -80,3 +80,6 @@ name = "WaveGroups"
 
 [[lean_lib]]
 name = "LastingHeat"
+
+[[lean_lib]]
+name = "FamilyLines"
