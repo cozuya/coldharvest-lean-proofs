@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.FewLines",
+  "solution_module": "FewLines",
+  "theorem_names": [
+    "FewLines.known_count_lower_bound",
+    "FewLines.bounded_count_lower_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

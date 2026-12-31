@@ -83,3 +83,6 @@ name = "LastingHeat"
 
 [[lean_lib]]
 name = "FamilyLines"
+
+[[lean_lib]]
+name = "FewLines"
