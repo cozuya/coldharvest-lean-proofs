@@ -1,7 +1,8 @@
 # ColdHarvest Lean proofs
 
 Each result has a short challenge file that imports only Mathlib. The solution proves the
-same statements. The longer proof lives in its own module.
+same statements. The longer proof lives in its own module. (The challenge file `LostTotals.lean`
+also imports the module `LostLineages`, for the definitions.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -12,6 +13,7 @@ same statements. The longer proof lives in its own module.
 | Keeping every species in a neutral community | [Challenge](Challenge/SpeciesRescue.lean) | the same file as the proof | [SpeciesRescue.lean](SpeciesRescue.lean) | [Paper](https://hexagonmath.org/2612.12520) |
 | When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
 | What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | [Paper](https://hexagonmath.org/2612.12619) |
+| How many lost lineages the survivors can hide | [Challenge](Challenge/LostTotals.lean) | the same file as the proof | [LostTotals.lean](LostTotals.lean) | [Paper](https://hexagonmath.org/2612.12619) |
 | When a small pilot can tell how large a study must be | [Challenge](Challenge/PilotStudies.lean) | the same file as the proof | [PilotStudies.lean](PilotStudies.lean) | [Paper](https://hexagonmath.org/2612.12669) |
 | Scheduling by comparisons: twice the number of jobs | [Challenge](Challenge/OnlineComparisons.lean) | the same file as the proof | [OnlineComparisons.lean](OnlineComparisons.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Scheduling by comparisons: as close to the best as you like | [Challenge](Challenge/NearOptimalComparisons.lean) | the same file as the proof | [NearOptimalComparisons.lean](NearOptimalComparisons.lean) | [Paper](https://hexagonmath.org/2612.12700) |
@@ -244,6 +246,25 @@ The law of the tree is defined by these equations. No random process is construc
 
 Build it with `lake build LostLineages`.
 
+## How many lost lineages the survivors can hide
+
+[LostTotals.lean](LostTotals.lean) continues [LostLineages.lean](LostLineages.lean) and uses its definitions. If the law of
+the survivors' tree is known, which odds of being lost are possible at past ages?
+
+- `several_ages` and `one_age`: the exact test, for finitely many past ages together and for one.
+- `any_proportions`: at finitely many ages together, the odds can be in any given positive proportions, if they are small
+  enough and the founder can fail to have living descendants.
+- `cutoff_spec` and `any_number`: for every past age there is a finite cutoff. All positive odds are possible at that age if and
+  only if the founder's own odds reach the cutoff.
+- `sharp_cap`: if they don't, then every sum of the odds with positive weights has a sharp upper bound. It is attained only if
+  there is a single state. With the expected numbers of surviving lineages as weights, the sum is the expected number of lost
+  lineages.
+- `equal_splitting_rule`: the condition in closed form if the splitting rates seen on the tree don't depend on the state.
+- `unknown_survival`: if the founder's chance of having living descendants isn't known, then all positive odds are possible.
+- `carry_spec`: the equation behind the test has exactly one solution.
+
+Build it with `lake build LostTotals`.
+
 ## When a small pilot can tell how large a study must be
 
 [PilotStudies.lean](PilotStudies.lean) is about a study that measures $d$ effects at once, with one noisy reading of each
@@ -331,10 +352,11 @@ size-biased clusters from below the critical point.
 Closely related work by T. Hutchcroft and L. Reeves, on the intrinsic geometry of critical long-range percolation clusters,
 was announced as in preparation before this proof was found. Build it with `lake build LongLinks`.
 
-[A separate workflow](.github/workflows/new-questions.yml) builds the last eleven proofs and runs the comparator on
+[A separate workflow](.github/workflows/new-questions.yml) builds the last twelve proofs and runs the comparator on
 [network_share.json](comparator/network_share.json), [heredity.json](comparator/heredity.json),
 [species_rescue.json](comparator/species_rescue.json), [hidden_mistakes.json](comparator/hidden_mistakes.json),
-[lost_lineages.json](comparator/lost_lineages.json), [pilot_studies.json](comparator/pilot_studies.json),
+[lost_lineages.json](comparator/lost_lineages.json), [lost_totals.json](comparator/lost_totals.json),
+[pilot_studies.json](comparator/pilot_studies.json),
 [online_comparisons.json](comparator/online_comparisons.json),
 [near_optimal_comparisons.json](comparator/near_optimal_comparisons.json),
 [reuse_scores.json](comparator/reuse_scores.json), [moving_bottleneck.json](comparator/moving_bottleneck.json) and

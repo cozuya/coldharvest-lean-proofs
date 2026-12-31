@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge.LostTotals",
+  "solution_module": "LostTotals",
+  "theorem_names": [
+    "LostTotals.carry_spec",
+    "LostTotals.several_ages",
+    "LostTotals.one_age",
+    "LostTotals.any_proportions",
+    "LostTotals.cutoff_spec",
+    "LostTotals.any_number",
+    "LostTotals.sharp_cap",
+    "LostTotals.unknown_survival",
+    "LostTotals.equal_splitting_rule"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

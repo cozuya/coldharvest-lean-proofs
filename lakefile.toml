@@ -40,6 +40,9 @@ name = "HiddenMistakes"
 name = "LostLineages"
 
 [[lean_lib]]
+name = "LostTotals"
+
+[[lean_lib]]
 name = "OnlineComparisons"
 
 [[lean_lib]]
