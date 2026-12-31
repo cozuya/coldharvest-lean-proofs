@@ -95,3 +95,6 @@ name = "OddAtom"
 
 [[lean_lib]]
 name = "LostRecords"
+
+[[lean_lib]]
+name = "WeakFieldExpansion"

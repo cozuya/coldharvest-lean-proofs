@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.WeakFieldExpansion",
+  "solution_module": "WeakFieldExpansion",
+  "theorem_names": [
+    "WeakFieldExpansion.mean_square",
+    "WeakFieldExpansion.averaged_rates",
+    "WeakFieldExpansion.sharpness",
+    "WeakFieldExpansion.dust_linear",
+    "WeakFieldExpansion.concentrated_sharpness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
