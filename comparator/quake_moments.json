@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.QuakeMoments",
+  "solution_module": "QuakeMoments",
+  "theorem_names": [
+    "QuakeMoments.identify"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

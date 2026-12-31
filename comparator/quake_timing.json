@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.QuakeTiming",
+  "solution_module": "QuakeTiming",
+  "theorem_names": [
+    "QuakeTiming.identify_of_positive_floor",
+    "QuakeTiming.identify_of_persistent",
+    "QuakeTiming.triggering_iff",
+    "QuakeTiming.family_well_defined",
+    "QuakeTiming.proportional_of_same_timing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

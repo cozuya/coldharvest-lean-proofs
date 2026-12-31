@@ -1,8 +1,8 @@
 # ColdHarvest Lean proofs
 
 Each result has a short challenge file that imports only Mathlib. The solution proves the
-same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`
-and `FewLines.lean` also import the modules `LostLineages` and `FamilyLines`, for the definitions.)
+same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`,
+`FewLines.lean` and `QuakeMoments.lean` also import the modules `LostLineages`, `FamilyLines` and `QuakeTiming`, for the definitions.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -33,6 +33,8 @@ and `FewLines.lean` also import the modules `LostLineages` and `FamilyLines`, fo
 | When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
 | What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | |
 | How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | |
+| Telling background earthquakes from aftershocks by the times alone | [Challenge](Challenge/QuakeMoments.lean) | the same file as the proof | [QuakeMoments.lean](QuakeMoments.lean) | |
+| The same with a background that never goes quiet | [Challenge](Challenge/QuakeTiming.lean) | the same file as the proof | [QuakeTiming.lean](QuakeTiming.lean) | |
 
 ## Green's Problem 56
 
@@ -630,3 +632,29 @@ The question comes from Shao-Jiang Wang's list
 [100 open problems in theoretical physics](https://wangshaojiang.wordpress.com/2026/09/02/100-open-problems-in-theoretical-physics/) (number 25).
 GPT-6.3 Astra found the results, starting from an outline by GPT-6.3 Astra and Claude Opus 5.6.
 Build it with `lake build WeakFieldExpansion`.
+
+## Telling background earthquakes from aftershocks by the times alone
+
+[QuakeMoments.lean](QuakeMoments.lean) and [QuakeTiming.lean](QuakeTiming.lean), each with a first part in the folder of the same name, are
+about models of events that trigger later events, as earthquakes trigger aftershocks. Background events come at a random rate that may
+change over time. Each event triggers further events after random delays, by the same triggering curve, fewer than one on average.
+Only the times are seen, not which events were triggered. Do the exact statistics of the times determine the share of triggered events?
+
+The background rate is nonnegative with a finite positive mean. Its statistics don't change over time and look the same forward and
+backward in time. It doesn't depend on the triggered events. The triggering curve is bounded, and continuous at positive delays.
+
+- `QuakeMoments.identify`: if two such models give the same law of event times, and the rate of at least one background has a finite 256th
+  moment, then the triggering curves agree, their areas agree (the area is the share of triggered events), and so do the laws of the two
+  backgrounds.
+- `QuakeTiming.identify_of_positive_floor` and `identify_of_persistent`: the same without the moment condition, if one background rate
+  always stays above a fixed positive number, or if its activity in a fixed window persists under every exponential reweighting.
+- `triggering_iff`: without either condition, the times show whether there is any triggering at all.
+- `proportional_of_same_timing`: without the symmetry in time, the two curves are still positive multiples of each other, if neither is zero.
+- `family_well_defined`: the equation for the family that starts from one event has exactly one solution.
+
+The law of the times is given by its probability generating functional; the random process itself isn't constructed. The result is about exact
+laws, not about a finite earthquake catalog, and it uses no places or magnitudes.
+GPT-6.3 Astra asked the question, GPT-6.3 Astra and Claude Opus 5.6 found the results, and GPT-6.3 Astra wrote the Lean proofs. The
+closest earlier work we know is by [Petrillo](https://arxiv.org/abs/2612.26908), who shows when a self-triggering process has the same law
+as one driven by a hidden rate alone, and by [Kresin, Tang, Baeumer and Wang](https://arxiv.org/abs/2605.13004).
+Build them with `lake build QuakeTiming QuakeMoments`.

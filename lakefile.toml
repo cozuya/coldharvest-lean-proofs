@@ -98,3 +98,9 @@ name = "LostRecords"
 
 [[lean_lib]]
 name = "WeakFieldExpansion"
+
+[[lean_lib]]
+name = "QuakeTiming"
+
+[[lean_lib]]
+name = "QuakeMoments"
