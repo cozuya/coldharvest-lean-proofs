@@ -92,3 +92,6 @@ name = "GravityRipples"
 
 [[lean_lib]]
 name = "OddAtom"
+
+[[lean_lib]]
+name = "LostRecords"

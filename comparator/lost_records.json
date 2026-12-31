@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge.LostRecords",
+  "solution_module": "LostRecords",
+  "theorem_names": [
+    "LostRecords.sample_empty_exists",
+    "LostRecords.sample_like_exists",
+    "LostRecords.singleton_bound",
+    "LostRecords.count_empty_exists",
+    "LostRecords.count_like_exists",
+    "LostRecords.four_tips",
+    "LostRecords.finite_bit",
+    "LostRecords.first_threshold",
+    "LostRecords.census_gradient",
+    "LostRecords.census_at_age",
+    "LostRecords.census_full_support",
+    "LostRecords.large_counts",
+    "LostRecords.tight_counts",
+    "LostRecords.weighted_empty_exists",
+    "LostRecords.weighted_like_exists",
+    "LostRecords.census_paths",
+    "LostRecords.joint_mass_exists",
+    "LostRecords.joint_family_classification",
+    "LostRecords.joint_marginals",
+    "LostRecords.joint_large_counts",
+    "LostRecords.one_age_mixture",
+    "LostRecords.census_path_measure",
+    "LostRecords.extinct_mass_exists"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
