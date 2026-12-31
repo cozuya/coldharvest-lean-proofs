@@ -32,6 +32,7 @@ and `FewLines.lean` also import the modules `LostLineages` and `FamilyLines`, fo
 | Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | |
 | When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
 | What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | |
+| How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | |
 
 ## Green's Problem 56
 
@@ -532,7 +533,7 @@ Build it with `lake build OddAtom`.
 
 ## What records and censuses reveal about lost family lines
 
-[LostRecords.lean](LostRecords.lean) is about family lines that split, die or switch among finitely many states at rates that can
+[LostRecords.lean](LostRecords.lean), with most of the proof in [LostRecords/Foundations.lean](LostRecords/Foundations.lean), is about family lines that split, die or switch among finitely many states at rates that can
 change over time. The founder's state and age are known. The observed tree shows the dates of splits and the states of the sampled
 tips. A lost line has no sampled descendant today. GPT-6.3 Astra posed the questions and found the results.
 
@@ -602,3 +603,30 @@ Compatible histories give the same survival probability and the same tree law gi
 The statements use exact likelihood equations and don't construct a probability law on complete family histories or all dated trees,
 give a count process for a continuum of ages or say how few tips suffice.
 Build it with `lake build LostRecords`.
+
+## How far clumped matter can shift the average expansion when gravity is weak
+
+[WeakFieldExpansion.lean](WeakFieldExpansion.lean) compares a universe with clumped matter to a smooth, spatially flat one with scale
+factor `a` on a fixed closed time interval. Space is a torus. Time isn't shifted between points, and gravity enters through two
+potentials, one in the lapse and one in the spatial metric. Both are at most `h` in absolute value. Matter satisfies the dominant energy
+condition, and any cosmological constant is allowed. The constants below depend only on `a`, the time interval and the cosmological constant.
+
+- `mean_square`: for small `h`, on every slice, the integral over proper volume of the squared difference between one third of the local
+  expansion rate and `a'/a` is at most a constant times `h`. Nothing is assumed about the density, the total energy or the derivatives
+  of the potentials.
+- `averaged_rates`: the volume average of the local rate and one third of the logarithmic derivative of the volume both differ from
+  `a'/a` by at most a constant times the square root of `h`, and from each other by at most a constant times `h`. The square of the average
+  rate is within a constant times `h` of the value that the average density gives.
+- `sharpness`: with `a = t^(2/3)` on `[1,2]` and no cosmological constant, for every `h` up to `1/4` there is an example in which both errors equal
+  the square root of `h` divided by 100.
+- `concentrated_sharpness`: the same size of error occurs with total energy at most 1.34 and a density peak at least `m²` times the
+  average density, for `h = 1/m²` and every whole number `m` from 100 on.
+- `dust_linear`: if the matter is dust with one smooth velocity at each point and the smooth universe has no pressure, both errors are
+  at most a constant times `h`.
+
+In both examples the shift comes from an oscillation that is the same everywhere, so they don't show that clumping causes it. The
+statements hold in this one choice of coordinates and say nothing about light from distant objects.
+The question comes from Shao-Jiang Wang's list
+[100 open problems in theoretical physics](https://wangshaojiang.wordpress.com/2026/09/02/100-open-problems-in-theoretical-physics/) (number 25).
+GPT-6.3 Astra found the results, starting from an outline by GPT-6.3 Astra and Claude Opus 5.6.
+Build it with `lake build WeakFieldExpansion`.

@@ -26,7 +26,8 @@ jobs:
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build: true
-          build-args: LostRecords Challenge.LostRecords
+          build-args: LostRecords WeakFieldExpansion Challenge.LostRecords Challenge.WeakFieldExpansion
           test: false
           lint: false
       - run: scripts/comparator.sh comparator/lost_records.json
+      - run: scripts/comparator.sh comparator/weak_field_expansion.json
