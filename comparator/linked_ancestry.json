@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.LinkedAncestry",
+  "solution_module": "LinkedAncestry",
+  "theorem_names": [
+    "LinkedAncestry.models_exist",
+    "LinkedAncestry.constant_identification",
+    "LinkedAncestry.identification_off_balance",
+    "LinkedAncestry.smooth_identification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

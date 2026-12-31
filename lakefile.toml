@@ -68,3 +68,6 @@ name = "ManyTraces"
 
 [[lean_lib]]
 name = "HiddenDisorder"
+
+[[lean_lib]]
+name = "LinkedAncestry"
