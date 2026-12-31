@@ -1,8 +1,8 @@
 # ColdHarvest Lean proofs
 
 Each result has a short challenge file that imports only Mathlib. The solution proves the
-same statements. The longer proof lives in its own module. (The challenge file `LostTotals.lean`
-also imports the module `LostLineages`, for the definitions.)
+same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`
+and `FewLines.lean` also import the modules `LostLineages` and `FamilyLines`, for the definitions.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -43,6 +43,17 @@ The three theorems in `ColdHarvest.Green56` give the answer.
 | `green_56_false` | The exact negation of `green_56`. |
 | `green_56_s_two_false` | No such $C$ works for all odd primes when $s = 2$. |
 | `green_56_example` | The exact eighth power of the $U^3$ norm and the maximum quadratic correlation of `digitFun`. |
+| When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | |
+| Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | |
+| The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | |
+| What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | |
+| Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | |
+| How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | |
+| When relaxation modes force lasting heat | [Challenge](Challenge/LastingHeat.lean) | the same file as the proof | [LastingHeat.lean](LastingHeat.lean) | |
+| How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | |
+| When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | |
+| Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | |
+| When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
 
 We follow Formal Conjectures in reading a “form of degree $s$” as a polynomial of total
 degree at most $s$. A constant term is allowed. Lean states the norm bound by raising
@@ -370,3 +381,150 @@ scheduling, human scores, queues and long links. These start from questions
 [Can AI Propose Interesting Research Questions?](https://after42.org/research/can-ai-propose-interesting-research-questions/),
 October 2026. GPT-6.3 Astra wrote the first two Lean proofs, and Claude Opus 5.6 wrote the
 others.
+
+## When readings can't put a ceiling on future warming
+
+[WarmingCeiling.lean](WarmingCeiling.lean) is about linear models of a warming planet: finitely many places store heat, exchange
+it both ways and lose it to space. Only their total heat capacity is limited, by `C`, and no place may end up more than `A` times
+as warm as the average. The data are intervals for the average warming and upper limits for the stored heat at a few times.
+
+- `finite_threshold`: the exact test. If some model fits the warming readings with room to spare inside each interval, then the
+  eventual warming has no ceiling if and only if `A` is at least 1, at least every ratio of heating to storage limit, and at
+  least `1/√(Cβ)`, where the readings determine `β`. The heating may grow like a power of time.
+- `single_threshold` and `single_sharp`: the test for one reading of each kind, and the best ceiling when there is one.
+- `small_witnesses`: if there is no ceiling, then models with at most `2J+2` places already show it, for `J` warming readings.
+- `polynomial_threshold`: the test in terms of polynomials for constant heating and readings at equally spaced times.
+- `two_exact_readings`: a worked example with two exact readings.
+- `energy_balance` and `every_network`: the formulas are the physics they stand for, and nothing is lost in the form used here.
+
+Build it with `lake build WarmingCeiling`.
+
+## Many accurate traces, no single written record
+
+[ManyTraces.lean](ManyTraces.lean) is about a quantum system that leaves several separate traces of itself.
+
+- `many_traces`: for any number of traces, any number of possible answers and any error there is a finite list of questions such
+  that every single trace answers every question of the list almost perfectly, while a written record that is made before the
+  question is chosen does little better than guessing on average, and also for some question and preparation whose answer is certain.
+- `guessing`: uniform guessing always reaches the matching bound, so no larger failure is possible for all records.
+- `shift_phase_moment`: the inequality about shifts and signs that drives the proof.
+
+Build it with `lake build ManyTraces`.
+
+## The same local statistics, different entropy per site
+
+[HiddenDisorder.lean](HiddenDisorder.lean) is about two sequences of growing finite spin systems with the same finite-range rule.
+
+- `hidden_entropy`: take two sequences of finite networks with the same local patterns and a parity rule whose numbers of
+  solutions differ by a fixed amount per site on a logarithmic scale. Then there are systems at a fixed positive temperature with the
+  same local statistics of patterns and spins, exponentially decaying covariances, and entropies per site that differ in the limit.
+- `thermal_of_local`: the same conclusion for a rule that satisfies two local conditions.
+
+That such networks exist is a hypothesis here. It follows from recent preprints, which have not been refereed.
+Build it with `lake build HiddenDisorder`.
+
+## What ancestry at linked positions reveals about a neighboring community
+
+[LinkedAncestry.lean](LinkedAncestry.lean) is about two chromosomes sampled today in community A. Backward in time their lines can
+merge, move between A and a second community, and be separated by crossovers. The data are the exact joint laws of the merger times at two
+linked positions, up to a fixed time.
+
+- `smooth_identification`: for smooth positive rates and known spacings that have a finite accumulation point, these laws determine
+  all five rates on the whole time interval: mergers in both communities, movement both ways and crossovers.
+- `constant_identification`: for constant rates a single known spacing is enough.
+- `identification_off_balance`: an easier case with a condition on the first history.
+- `models_exist`: the equations that define the laws have solutions for all rates of this kind.
+
+Build it with `lake build LinkedAncestry`.
+
+## Magnetic heat that stays as resistance vanishes
+
+[MagneticHeat.lean](MagneticHeat.lean) follows a weak magnetic field in one explicit driven flow that is smooth until time one and
+in which every particle has exactly one path.
+
+- `heat_limit`: the total heat tends to 1/84 as the electrical resistance tends to zero through all positive values.
+- `ideal_return`: without resistance the field returns exactly to where it started, and there is no heat.
+- `forced_euler` and `particle_paths`: the flow solves the driven Euler equations, and its particle paths exist, are unique and
+  can be reversed.
+- `induction_bounds` and `physical_laws`: the field exists for every resistance, solves the induction equation, and its energy and heat are the
+  usual spatial averages.
+
+Build it with `lake build MagneticHeat`.
+
+## How independence in small groups protects wave energies
+
+[WaveGroups.lean](WaveGroups.lean) is about a cubic wave equation in a periodic box, cut off to finitely many modes. The starting
+waves are random and only small groups of modes are known to look independent.
+
+- `four_mode_protection`: if every four modes look like independent Gaussian ones, then the average change of the wave energies is small
+  for a time that grows as the nonlinearity gets weaker, however the other modes depend on each other.
+- `even_mode_protection`: a longer time if larger groups look independent.
+- `rectangle_transfer`: groups of three aren't enough. An explicit law on four modes that matches every group of three moves energy at a
+  definite rate, and the information needed for it is estimated from both sides.
+
+Build it with `lake build WaveGroups`.
+
+## When relaxation modes force lasting heat
+
+[LastingHeat.lean](LastingHeat.lean) is about finite Markov chains with positive transition probabilities. Only the relaxation modes are
+known, that is, the eigenvalues with their multiplicities. How little heat (entropy production per step) can a chain with these modes have?
+
+- `entropy_floor`: if the traces of powers of all chains with these modes stay below a common ratio `r < 1` of those of a reversible
+  comparison, then every such chain, however large, costs at least `√(1−r²)·log((1+√(1−r²))/(1−√(1−r²)))`.
+- `positive_split_converse` and `bounded_size_split`: when the modes split into those of a reversible chain and a leftover block, the
+  cost can be made as small as one likes; at bounded size this is the only way.
+- `finite_tests` and `moment_obstructions`: finitely many tests that decide the question at each precision, and three simple inequalities that
+  force a cost.
+- `odd_example`, `cheap_example` and `nonsplit_example`: three explicit chains, one of each kind.
+- `sameModes_iff_charpoly`: equal traces of all powers mean equal modes.
+
+Build it with `lake build LastingHeat`.
+
+## How many family lines reveal the total size of several communities
+
+[FamilyLines.lean](FamilyLines.lean) is about several communities whose sizes and movement rates change freely over time. The family
+tree of a few people sampled today in one community is followed back in time. Its exact law is known, but not where the lines were.
+
+- `total_identified`: with `d` communities, the law for `4d-2` lines determines the total effective size of all communities at every
+  past time, if a line in the sampled community can always move directly to every other community.
+- `reached_identified`: with at most `D` communities and without that condition, the law for `4D-2` lines determines how many communities
+  a line can have reached, and their total effective size.
+- `histories_exist` and `evolution_well_posed`: the equations that define the law have exactly one solution for all rates of this kind.
+
+[FewLines.lean](FewLines.lean) builds on this file and shows that a few lines are not enough.
+
+- `bounded_count_lower_bound`: `n` lines can fail to tell `n+1` communities from `n+2`, all of the same constant size.
+- `known_count_lower_bound`: with `2n+2` communities and identical movement rates, `n` lines can fail to determine the total size.
+
+Build them with `lake build FamilyLines FewLines`.
+
+## Gravity ripples that change how large things look but not where light goes
+
+[GravityRipples.lean](GravityRipples.lean) is about exact solutions of Einstein's vacuum equations with two symmetries, in which two gravity
+waves cross and carry ripples of a small size `h`. They are compared with one smooth spacetime that doesn't depend on `h`.
+
+- `crossing_vacua`: for every small amplitude and every `h` such a solution exists, and its metric differs from the smooth one by at
+  most a constant times `h`, in fixed coordinates on a bounded region.
+- `crossing_distance_stripes`: at a fixed amplitude, the light rays that reach an observer from two patches of the sky also differ by at most a
+  constant times `h`. But the angular diameter distances don't converge: on alternating stripes of the sky they stay smaller or
+  larger than the smooth ones by a fixed amount, however small `h` is.
+
+The smooth spacetime isn't a vacuum: it contains light-like matter. That ripples can add up to such matter was known.
+Build it with `lake build GravityRipples`.
+
+## When an atom of another mass shows that forces act only between pairs
+
+[OddAtom.lean](OddAtom.lean) is about a fixed number of identical atoms in a periodic box in thermal equilibrium. Their energy can be
+any smooth function that treats all atoms alike, so whole groups of atoms may interact. The question is whether measurements can show
+that only pairs do.
+
+- `one_odd_atom`: the static scattering, the fourth time derivative at zero of coherent minus self scattering, and the sixth time
+  derivatives at zero of the mean squared displacement of an ordinary atom and of one atom with a different mass agree with those of
+  a smooth pair energy exactly if the energy is this pair energy plus a constant.
+- `reconstruct_error`: for any smooth trial pair energy, the same four readings determine the mean squared error of its force
+  derivatives.
+- `global_motion` and `smooth_data`: Newton's equations have exactly one solution for all times, and all the readings exist.
+- `three_atom_example`: some smooth energy of three atoms isn't a pair energy.
+
+The readings are exact and the temperature and the masses are known. Nothing is claimed here about an infinite liquid.
+Build it with `lake build OddAtom`.

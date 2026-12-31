@@ -1,0 +1,42 @@
+# Build the proofs for the December 31, 2026 round of questions that AI systems posed and judge them with the pinned toolchain's
+# comparator, as in clipping.yml.
+name: Check the proofs for questions posed by AI, second round
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  new-questions-2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install bubblewrap and allow it to make a sandbox
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          build: true
+          build-args: WarmingCeiling ManyTraces HiddenDisorder LinkedAncestry MagneticHeat WaveGroups LastingHeat FamilyLines FewLines GravityRipples OddAtom Challenge.WarmingCeiling Challenge.ManyTraces Challenge.HiddenDisorder Challenge.LinkedAncestry Challenge.MagneticHeat Challenge.WaveGroups Challenge.LastingHeat Challenge.FamilyLines Challenge.FewLines Challenge.GravityRipples Challenge.OddAtom
+          test: false
+          lint: false
+      - run: scripts/comparator.sh comparator/warming_ceiling.json
+      - run: scripts/comparator.sh comparator/many_traces.json
+      - run: scripts/comparator.sh comparator/hidden_disorder.json
+      - run: scripts/comparator.sh comparator/linked_ancestry.json
+      - run: scripts/comparator.sh comparator/magnetic_heat.json
+      - run: scripts/comparator.sh comparator/wave_groups.json
+      - run: scripts/comparator.sh comparator/lasting_heat.json
+      - run: scripts/comparator.sh comparator/family_lines.json
+      - run: scripts/comparator.sh comparator/few_lines.json
+      - run: scripts/comparator.sh comparator/gravity_ripples.json
+      - run: scripts/comparator.sh comparator/odd_atom.json
