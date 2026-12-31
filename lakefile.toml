@@ -86,3 +86,6 @@ name = "FamilyLines"
 
 [[lean_lib]]
 name = "FewLines"
+
+[[lean_lib]]
+name = "GravityRipples"

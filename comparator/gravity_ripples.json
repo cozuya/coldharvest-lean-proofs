@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.GravityRipples",
+  "solution_module": "GravityRipples",
+  "theorem_names": [
+    "GravityRipples.crossing_vacua",
+    "GravityRipples.crossing_distance_stripes"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
