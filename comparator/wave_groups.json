@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.WaveGroups",
+  "solution_module": "WaveGroups",
+  "theorem_names": [
+    "WaveGroups.four_mode_protection",
+    "WaveGroups.even_mode_protection",
+    "WaveGroups.rectangle_transfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
