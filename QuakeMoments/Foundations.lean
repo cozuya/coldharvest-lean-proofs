@@ -18,7 +18,7 @@ open Filter Topology
 
 namespace Certificate
 
-/-- The left side of (32), with the arguments already divided by a common scale. -/
+/-- The left sides of the residual equations, with the arguments already divided by a common scale. -/
 def residual (p t d : ℝ) (v u : ℕ → ℝ) : ℕ → ℝ
   | 2 => (-1 + 1 * p^2) * t + (2 - 2 * p) * d + (1) * v 2 + (-1) * u 2
   | 3 => (2 - 2 * p^3) * t + (-3 + 3 * p^2) * d + (-3) * v 2 + (3 * p) * u 2
@@ -2539,7 +2539,7 @@ lemma matched [IsProbabilityMeasure P] [IsProbabilityMeasure P']
     exact Masked.real_eq hk hc' hl ht'
   exact ⟨_,_,hsplit hh,hsplit hg,Masked.equality hB hB' hh hg hlaw hc' hl ht'⟩
 
-/-- The regular solution and the two limiting masses from (12). -/
+/-- The regular solution and the two limiting masses of the pulse equations. -/
 structure Solution (h z : ℝ → ℝ) (s e A B₁ : ℝ) where
   a : ℝ
   b : ℝ
@@ -4170,7 +4170,7 @@ lemma quadratic_compare (d : PairData P B r e b s) (d' : PairData P' B' q e' b' 
   simp_rw [he] at ha
   exact ⟨he,tendsto_nhds_unique ha hb⟩
 
-/-- Equality of means and of the pair quantities (18) at regular times. -/
+/-- Equality of means and of the second-order pair quantities at regular times. -/
 theorem pair_identity (d : PairData P B r e b s) (d' : PairData P' B' q e' b' s)
     (hlaw : SameTiming P B h P' B' g) (hs : 0 < s) :
     b = b' ∧ pairValue P (intensity r B) R s b = pairValue P' (intensity q B') Q s b' := by

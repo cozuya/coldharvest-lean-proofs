@@ -20,19 +20,19 @@ same statements. The longer proof lives in its own module. (The challenge files 
 | Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
-| When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | |
-| Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | |
-| The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | |
-| What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | |
-| Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | |
-| How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | |
+| When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | [Paper](https://hexagonmath.org/2612.13457) |
+| Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | [Paper](https://hexagonmath.org/2612.13449) |
+| The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | [Paper](https://hexagonmath.org/2612.13452) |
+| What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | [Paper](https://hexagonmath.org/2612.13458) |
+| Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | [Paper](https://hexagonmath.org/2612.13455) |
+| How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | [Paper](https://hexagonmath.org/2612.13454) |
 | When relaxation modes force lasting heat | [Challenge](Challenge/LastingHeat.lean) | the same file as the proof | [LastingHeat.lean](LastingHeat.lean) | |
-| How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | |
-| When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | |
-| Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | |
-| When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
-| What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | |
-| How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | |
+| How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | [Paper](https://hexagonmath.org/2612.13456) |
+| When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | [Paper](https://hexagonmath.org/2612.13456) |
+| Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | [Paper](https://hexagonmath.org/2612.13450) |
+| When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | [Paper](https://hexagonmath.org/2612.13453) |
+| What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | [Paper](https://hexagonmath.org/2612.13533) |
+| How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | [Paper](https://hexagonmath.org/2612.13534) |
 | Telling background earthquakes from aftershocks by the times alone | [Challenge](Challenge/QuakeMoments.lean) | the same file as the proof | [QuakeMoments.lean](QuakeMoments.lean) | |
 | The same with a background that never goes quiet | [Challenge](Challenge/QuakeTiming.lean) | the same file as the proof | [QuakeTiming.lean](QuakeTiming.lean) | |
 
