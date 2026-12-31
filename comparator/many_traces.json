@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.ManyTraces",
+  "solution_module": "ManyTraces",
+  "theorem_names": [
+    "ManyTraces.shift_phase_moment",
+    "ManyTraces.many_traces",
+    "ManyTraces.guessing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -62,3 +62,6 @@ name = "LongLinks"
 
 [[lean_lib]]
 name = "WarmingCeiling"
+
+[[lean_lib]]
+name = "ManyTraces"
