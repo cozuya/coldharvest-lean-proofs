@@ -648,8 +648,8 @@ the shift that comes from the plain averages of the two potentials over space.
   total energy at most 1.34 and a density peak at least `m²` times the average density in which both errors reach `h^(3/2)` divided by 50,000.
   At another time both errors are zero while the local rates still vary, with a variance of at least `h` divided by 25,000.
 
-The shift in the example comes from a standing wave as long as the torus, not from the density peak. The terms given by the averages were known from
-perturbation theory (the paper names the sources).
+The example combines a standing wave with a static term that gives the density peak. It isn't claimed that the
+peak causes the shift. The terms given by the averages have precedents in perturbation theory (the paper names the sources).
 GPT-6.3 Astra found the results and wrote the Lean proofs. Claude Opus 5.6 checked the results and wrote the formal statement.
 Build it with `lake build WeakFieldMeans`.
 
