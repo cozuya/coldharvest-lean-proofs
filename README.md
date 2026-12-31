@@ -13,11 +13,11 @@ same statements. The longer proof lives in its own module.
 | When wrong starting odds show in a person's choices | [Challenge](Challenge/HiddenMistakes.lean) | the same file as the proof | [HiddenMistakes.lean](HiddenMistakes.lean) | [Paper](https://hexagonmath.org/2612.12521) |
 | What the tree of survivors determines | [Challenge](Challenge/LostLineages.lean) | the same file as the proof | [LostLineages.lean](LostLineages.lean) | [Paper](https://hexagonmath.org/2612.12619) |
 | When a small pilot can tell how large a study must be | [Challenge](Challenge/PilotStudies.lean) | the same file as the proof | [PilotStudies.lean](PilotStudies.lean) | [Paper](https://hexagonmath.org/2612.12669) |
-| Scheduling by comparisons: twice the number of jobs | [Challenge](Challenge/OnlineComparisons.lean) | the same file as the proof | [OnlineComparisons.lean](OnlineComparisons.lean) | |
-| Scheduling by comparisons: as close to the best as you like | [Challenge](Challenge/NearOptimalComparisons.lean) | the same file as the proof | [NearOptimalComparisons.lean](NearOptimalComparisons.lean) | |
-| Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | |
-| Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | |
-| Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | |
+| Scheduling by comparisons: twice the number of jobs | [Challenge](Challenge/OnlineComparisons.lean) | the same file as the proof | [OnlineComparisons.lean](OnlineComparisons.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| Scheduling by comparisons: as close to the best as you like | [Challenge](Challenge/NearOptimalComparisons.lean) | the same file as the proof | [NearOptimalComparisons.lean](NearOptimalComparisons.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 
 ## Green's Problem 56
 
