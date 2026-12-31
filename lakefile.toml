@@ -71,3 +71,6 @@ name = "HiddenDisorder"
 
 [[lean_lib]]
 name = "LinkedAncestry"
+
+[[lean_lib]]
+name = "MagneticHeat"

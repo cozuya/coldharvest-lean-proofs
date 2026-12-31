@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.MagneticHeat",
+  "solution_module": "MagneticHeat",
+  "theorem_names": [
+    "MagneticHeat.forced_euler",
+    "MagneticHeat.particle_paths",
+    "MagneticHeat.induction_bounds",
+    "MagneticHeat.ideal_return",
+    "MagneticHeat.heat_limit",
+    "MagneticHeat.physical_laws"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
