@@ -65,3 +65,6 @@ name = "WarmingCeiling"
 
 [[lean_lib]]
 name = "ManyTraces"
+
+[[lean_lib]]
+name = "HiddenDisorder"

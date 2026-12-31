@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.HiddenDisorder",
+  "solution_module": "HiddenDisorder",
+  "theorem_names": [
+    "HiddenDisorder.thermal_of_local",
+    "HiddenDisorder.hidden_entropy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
