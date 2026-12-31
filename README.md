@@ -20,6 +20,18 @@ and `FewLines.lean` also import the modules `LostLineages` and `FamilyLines`, fo
 | Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | |
+| Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | |
+| The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | |
+| What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | |
+| Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | |
+| How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | |
+| When relaxation modes force lasting heat | [Challenge](Challenge/LastingHeat.lean) | the same file as the proof | [LastingHeat.lean](LastingHeat.lean) | |
+| How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | |
+| When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | |
+| Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | |
+| When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
+| What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | |
 
 ## Green's Problem 56
 
@@ -43,17 +55,6 @@ The three theorems in `ColdHarvest.Green56` give the answer.
 | `green_56_false` | The exact negation of `green_56`. |
 | `green_56_s_two_false` | No such $C$ works for all odd primes when $s = 2$. |
 | `green_56_example` | The exact eighth power of the $U^3$ norm and the maximum quadratic correlation of `digitFun`. |
-| When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | |
-| Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | |
-| The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | |
-| What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | |
-| Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | |
-| How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | |
-| When relaxation modes force lasting heat | [Challenge](Challenge/LastingHeat.lean) | the same file as the proof | [LastingHeat.lean](LastingHeat.lean) | |
-| How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | |
-| When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | |
-| Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | |
-| When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | |
 
 We follow Formal Conjectures in reading a “form of degree $s$” as a polynomial of total
 degree at most $s$. A constant term is allowed. Lean states the norm bound by raising
@@ -528,3 +529,76 @@ that only pairs do.
 
 The readings are exact and the temperature and the masses are known. Nothing is claimed here about an infinite liquid.
 Build it with `lake build OddAtom`.
+
+## What records and censuses reveal about lost family lines
+
+[LostRecords.lean](LostRecords.lean) is about family lines that split, die or switch among finitely many states at rates that can
+change over time. The founder's state and age are known. The observed tree shows the dates of splits and the states of the sampled
+tips. A lost line has no sampled descendant today. GPT-6.3 Astra posed the questions and found the results.
+
+Each present descendant is sampled independently with a positive probability that can depend on its state. Both visible and lost
+lines can leave records at the same continuous rate for a given age and state. Leaving a record doesn't harm the line.
+
+- `sample_empty_exists` and `sample_like_exists`: the probability of sampling nobody and the density of each dated ordered tree
+  rooted below the founder exist uniquely, the probability lies in `[0,1)` and the density is nonnegative and positive above the root.
+- `singleton_bound`: at every age and in every starting state, the probabilities of sampling just one tip, summed over its possible
+  states, add up to at most the probability of sampling somebody.
+- `count_empty_exists` and `count_like_exists`: if each lost line at any age from today up to but excluding the founder's age
+  contributes a nonnegative integer by state and older lines leave records at nonnegative rates, the joint probabilities and tree
+  densities for each count exist uniquely, are nonnegative and sum to the ordinary ones, with positive density for zero records
+  above both the root and the chosen age.
+- `four_tips`: if recording rates are positive throughout, the tree densities and the densities for trees with at most one record
+  for one through four tips determine all sampling and empty probabilities and all recording, splitting, death and switching rates,
+  even up to a common unknown positive multiplier, which must be one.
+- `finite_bit`: under the same conditions, knowing whether the record count belongs to any given finite set with maximum `K > 0`
+  gives the same result using trees with up to `2K+2` tips.
+- `first_threshold`: for any finite set of states and founder, a whole interval of completely sampled models of age one have
+  survival probability one half in every state, unit switching rates and identical tree and zero-record densities at every size,
+  while midpoint splitting and present death rates increase strictly and midpoint recording rates decrease strictly.
+
+The remaining results assume complete sampling. Loss odds are the probability of extinction divided by the probability of survival.
+Censuses take place between today and the founder's age. For counts on a given nonempty tree, they avoid its split dates.
+Compatible histories give the same survival probability and the same tree law given survival.
+
+- `census_gradient`: at any census age, the probabilities given survival of one tip in each possible state and just one line at
+  the census form the product of the positive gradient of the founder odds carried from that age and the younger singleton matrix
+  given survival, with the tangent strictly above the carried odds at every other nonnegative starting vector by at most a constant
+  times the squared distance.
+- `census_at_age`: the tree law given survival and those joint probabilities from one error-free census determine the loss odds
+  in every state at that age without knowing the founder's survival probability.
+- `census_full_support`: if each family's observed census age is drawn independently of its whole history from a common law giving
+  positive probability to every interior open interval, the same data at almost every age determine the loss odds, extinction
+  probabilities and all demographic rates throughout the closed interval.
+- `tight_counts`: if the founder's loss odds are below the cutoff for a census age, then for any fixed tree one upper bound makes
+  the chance of exceeding it as small as desired in every state and every compatible history.
+- `large_counts` and `joint_large_counts`: if the founder's odds reach the cutoff for the oldest of finitely many censuses, then
+  for any fixed tree and any targets by age and state, one compatible history makes the sum of the chances of missing the targets
+  arbitrarily small, so all counts strictly exceed their targets with probability arbitrarily close to one both under its joint
+  law and under any coupling with those same chances of failure.
+- `weighted_empty_exists` and `weighted_like_exists`: for any finite schedule and weights in `[0,1]` by age and state, the
+  weighted extinction probabilities and tree densities exist uniquely, lie between zero and their ordinary values and, for the
+  densities, are positive above the root.
+- `census_paths`: for these weights, carrying the differences between ordinary and weighted extinction probabilities divided by
+  survival between censuses and updating them at each census gives a unique solution, and the unique equations for the next
+  switch on each surviving branch recover the joint generating function given the tree, while for positive extinction probability
+  the generating function given extinction is one minus the final carried founder value divided by the founder's loss odds.
+- `joint_mass_exists` and `joint_marginals`: for each tree and finite schedule, even an empty one, the generating function
+  determines exactly one joint probability distribution of lost counts by age and state, and each marginal agrees with the
+  corresponding single-census count equations.
+- `joint_family_classification`: compatible histories give the same joint count laws on every admissible tree exactly when their
+  odds agree at every census, and a sequence of odds starting at zero gives exactly one such family of laws from a single history
+  exactly when each successive vector equals the preceding one carried to that age or exceeds it in every state, and the final
+  odds carried to the founder don't exceed the prescribed founder odds.
+- `one_age_mixture`: for a fixed tree and one census, all histories with the same tree law given survival, even with different
+  survival probabilities, share a distribution of strictly positive finite intensities under which the counts are conditionally
+  independent Poisson variables with means equal to the intensities times the respective loss odds.
+- `census_path_measure`: for a fixed tree with measurable individual states, the nonnegative density of state paths on surviving
+  branches integrates to the positive tree density given survival, and averaging an exponential of the time spent in each state
+  under the normalized path measure gives the joint generating function for every finite schedule and choice of weights.
+- `extinct_mass_exists`: if the founder's family has positive probability of extinction, the weighted extinction probability
+  divided by that probability determines exactly one joint count distribution given extinction for any finite schedule, even an
+  empty one.
+
+The statements use exact likelihood equations and don't construct a probability law on complete family histories or all dated trees,
+give a count process for a continuum of ages or say how few tips suffice.
+Build it with `lake build LostRecords`.
