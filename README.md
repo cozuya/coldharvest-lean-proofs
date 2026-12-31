@@ -2,7 +2,8 @@
 
 Each result has a short challenge file that imports only Mathlib. The solution proves the
 same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`,
-`FewLines.lean` and `QuakeMoments.lean` also import the modules `LostLineages`, `FamilyLines` and `QuakeTiming`, for the definitions.)
+`FewLines.lean`, `QuakeMoments.lean` and `WeakFieldMeans.lean` also import the modules `LostLineages`, `FamilyLines`,
+`QuakeTiming` and `WeakFieldExpansion`, for the definitions.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -33,8 +34,9 @@ same statements. The longer proof lives in its own module. (The challenge files 
 | When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | [Paper](https://hexagonmath.org/2612.13453) |
 | What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | [Paper](https://hexagonmath.org/2612.13533) |
 | How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | [Paper](https://hexagonmath.org/2612.13534) |
-| Telling background earthquakes from aftershocks by the times alone | [Challenge](Challenge/QuakeMoments.lean) | the same file as the proof | [QuakeMoments.lean](QuakeMoments.lean) | |
-| The same with a background that never goes quiet | [Challenge](Challenge/QuakeTiming.lean) | the same file as the proof | [QuakeTiming.lean](QuakeTiming.lean) | |
+| How much of that shift is left without the uniform part | [Challenge](Challenge/WeakFieldMeans.lean) | the same file as the proof | [WeakFieldMeans.lean](WeakFieldMeans.lean) | [Paper](https://hexagonmath.org/2612.13534) |
+| Telling background earthquakes from aftershocks by the times alone | [Challenge](Challenge/QuakeMoments.lean) | the same file as the proof | [QuakeMoments.lean](QuakeMoments.lean) | [Paper](https://hexagonmath.org/2612.13547) |
+| The same with a background that never goes quiet | [Challenge](Challenge/QuakeTiming.lean) | the same file as the proof | [QuakeTiming.lean](QuakeTiming.lean) | [Paper](https://hexagonmath.org/2612.13547) |
 
 ## Green's Problem 56
 
@@ -632,6 +634,24 @@ The question comes from Shao-Jiang Wang's list
 [100 open problems in theoretical physics](https://wangshaojiang.wordpress.com/2026/09/02/100-open-problems-in-theoretical-physics/) (number 25).
 GPT-6.3 Astra found the results, starting from an outline by GPT-6.3 Astra and Claude Opus 5.6.
 Build it with `lake build WeakFieldExpansion`.
+
+## How much of that shift is left without the uniform part
+
+[WeakFieldMeans.lean](WeakFieldMeans.lean) goes on from `WeakFieldExpansion`, with the same model and definitions. It separates the part of
+the shift that comes from the plain averages of the two potentials over space.
+
+- `uniform_part`: up to an error of at most a constant times `h^(3/2)`, the two averaged rates differ from `a'/a` only by terms given by these
+  averages: minus the time derivative of the average spatial potential, and for the averaged local rate also minus `a'/a` times the
+  average lapse potential. Again nothing is assumed about the density, the energy or the derivatives.
+- `zero_mean_rates`: if both averages are zero at every time, both errors are at most a constant times `h^(3/2)`.
+- `zero_mean_sharpness`: with `a = t^(2/3)` on `[1,2]`, for `h = 1/m²` and every whole number `m` from 100 on, there is an example with zero averages,
+  total energy at most 1.34 and a density peak at least `m²` times the average density in which both errors reach `h^(3/2)` divided by 50,000.
+  At another time both errors are zero while the local rates still vary, with a variance of at least `h` divided by 25,000.
+
+The shift in the example comes from a standing wave as long as the torus, not from the density peak. The terms given by the averages were known from
+perturbation theory (the paper names the sources).
+GPT-6.3 Astra found the results and wrote the Lean proofs. Claude Opus 5.6 checked the results and wrote the formal statement.
+Build it with `lake build WeakFieldMeans`.
 
 ## Telling background earthquakes from aftershocks by the times alone
 

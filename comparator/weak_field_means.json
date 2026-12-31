@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.WeakFieldMeans",
+  "solution_module": "WeakFieldMeans",
+  "theorem_names": [
+    "WeakFieldMeans.uniform_part",
+    "WeakFieldMeans.zero_mean_rates",
+    "WeakFieldMeans.zero_mean_sharpness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

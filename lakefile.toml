@@ -104,3 +104,6 @@ name = "QuakeTiming"
 
 [[lean_lib]]
 name = "QuakeMoments"
+
+[[lean_lib]]
+name = "WeakFieldMeans"
