@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge.WarmingCeiling",
+  "solution_module": "WarmingCeiling",
+  "theorem_names": [
+    "WarmingCeiling.single_threshold",
+    "WarmingCeiling.single_sharp",
+    "WarmingCeiling.finite_threshold",
+    "WarmingCeiling.small_witnesses",
+    "WarmingCeiling.polynomial_threshold",
+    "WarmingCeiling.two_exact_readings",
+    "WarmingCeiling.energy_balance",
+    "WarmingCeiling.every_network"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
