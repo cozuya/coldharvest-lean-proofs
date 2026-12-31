@@ -77,3 +77,6 @@ name = "MagneticHeat"
 
 [[lean_lib]]
 name = "WaveGroups"
+
+[[lean_lib]]
+name = "LastingHeat"

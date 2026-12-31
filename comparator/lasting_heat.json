@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge.LastingHeat",
+  "solution_module": "LastingHeat",
+  "theorem_names": [
+    "LastingHeat.entropy_floor",
+    "LastingHeat.positive_split_converse",
+    "LastingHeat.finite_tests",
+    "LastingHeat.moment_obstructions",
+    "LastingHeat.sameModes_iff_charpoly",
+    "LastingHeat.bounded_size_split",
+    "LastingHeat.odd_example",
+    "LastingHeat.cheap_example",
+    "LastingHeat.nonsplit_example"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
