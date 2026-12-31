@@ -89,3 +89,6 @@ name = "FewLines"
 
 [[lean_lib]]
 name = "GravityRipples"
+
+[[lean_lib]]
+name = "OddAtom"

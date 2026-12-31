@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge.OddAtom",
+  "solution_module": "OddAtom",
+  "theorem_names": [
+    "OddAtom.global_motion",
+    "OddAtom.smooth_data",
+    "OddAtom.one_odd_atom",
+    "OddAtom.reconstruct_error",
+    "OddAtom.three_atom_example"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
