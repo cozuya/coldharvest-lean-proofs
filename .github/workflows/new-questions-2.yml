@@ -26,7 +26,7 @@ jobs:
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build: true
-          build-args: WarmingCeiling ManyTraces HiddenDisorder LinkedAncestry MagneticHeat WaveGroups LastingHeat FamilyLines FewLines GravityRipples OddAtom Challenge.WarmingCeiling Challenge.ManyTraces Challenge.HiddenDisorder Challenge.LinkedAncestry Challenge.MagneticHeat Challenge.WaveGroups Challenge.LastingHeat Challenge.FamilyLines Challenge.FewLines Challenge.GravityRipples Challenge.OddAtom
+          build-args: WarmingCeiling ManyTraces HiddenDisorder LinkedAncestry MagneticHeat WaveGroups LastingHeat FamilyLines FewLines GravityRipples OddAtom TracesSupremum Challenge.TracesSupremum DisorderInput Challenge.DisorderInput RipplesShare Challenge.RipplesShare LinesLower Challenge.LinesLower WavesFull Challenge.WavesFull AncestrySteps Challenge.AncestrySteps Challenge.WarmingCeiling Challenge.ManyTraces Challenge.HiddenDisorder Challenge.LinkedAncestry Challenge.MagneticHeat Challenge.WaveGroups Challenge.LastingHeat Challenge.FamilyLines Challenge.FewLines Challenge.GravityRipples Challenge.OddAtom
           test: false
           lint: false
       - run: scripts/comparator.sh comparator/warming_ceiling.json
@@ -40,3 +40,9 @@ jobs:
       - run: scripts/comparator.sh comparator/few_lines.json
       - run: scripts/comparator.sh comparator/gravity_ripples.json
       - run: scripts/comparator.sh comparator/odd_atom.json
+      - run: scripts/comparator.sh comparator/traces_supremum.json
+      - run: scripts/comparator.sh comparator/disorder_input.json
+      - run: scripts/comparator.sh comparator/ripples_share.json
+      - run: scripts/comparator.sh comparator/lines_lower.json
+      - run: scripts/comparator.sh comparator/waves_full.json
+      - run: scripts/comparator.sh comparator/ancestry_steps.json

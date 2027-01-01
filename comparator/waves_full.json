@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.WavesFull",
+  "solution_module": "WavesFull",
+  "theorem_names": [
+    "WavesFull.initial_mean_rate",
+    "WavesFull.full_protection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

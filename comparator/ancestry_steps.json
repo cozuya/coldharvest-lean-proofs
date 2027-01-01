@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.AncestrySteps",
+  "solution_module": "AncestrySteps",
+  "theorem_names": [
+    "AncestrySteps.single_position",
+    "AncestrySteps.steps_identification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

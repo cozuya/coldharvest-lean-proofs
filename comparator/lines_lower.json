@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge.LinesLower",
+  "solution_module": "LinesLower",
+  "theorem_names": [
+    "LinesLower.lower_a",
+    "LinesLower.lower_b"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

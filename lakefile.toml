@@ -110,3 +110,21 @@ name = "WeakFieldMeans"
 
 [[lean_lib]]
 name = "QuakeCurves"
+
+[[lean_lib]]
+name = "TracesSupremum"
+
+[[lean_lib]]
+name = "DisorderInput"
+
+[[lean_lib]]
+name = "RipplesShare"
+
+[[lean_lib]]
+name = "LinesLower"
+
+[[lean_lib]]
+name = "WavesFull"
+
+[[lean_lib]]
+name = "AncestrySteps"

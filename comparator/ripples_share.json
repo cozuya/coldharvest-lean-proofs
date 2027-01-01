@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.RipplesShare",
+  "solution_module": "RipplesShare",
+  "theorem_names": [
+    "RipplesShare.patches_solidAngle",
+    "RipplesShare.stripe_fraction_tendsto",
+    "RipplesShare.almost_whole_sky",
+    "RipplesShare.distance_not_tendstoInMeasure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

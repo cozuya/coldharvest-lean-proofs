@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge.TracesSupremum",
+  "solution_module": "TracesSupremum",
+  "theorem_names": [
+    "TracesSupremum.traces_supremum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

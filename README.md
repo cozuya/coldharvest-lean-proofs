@@ -3,7 +3,9 @@
 Each result has a short challenge file that imports only Mathlib. The solution proves the
 same statements. The longer proof lives in its own module. (The challenge files `LostTotals.lean`,
 `FewLines.lean`, `QuakeMoments.lean`, `QuakeCurves.lean` and `WeakFieldMeans.lean` also import the modules `LostLineages`,
-`FamilyLines`, `QuakeTiming`, `QuakeMoments` and `WeakFieldExpansion`, for the definitions.)
+`FamilyLines`, `QuakeTiming`, `QuakeMoments` and `WeakFieldExpansion`, for the definitions.
+`TracesSupremum.lean`, `DisorderInput.lean`, `RipplesShare.lean`, `LinesLower.lean`, `WavesFull.lean`, `AncestrySteps.lean`
+each import the module that comes just before them in the table.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -23,14 +25,20 @@ same statements. The longer proof lives in its own module. (The challenge files 
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | [Paper](https://hexagonmath.org/2612.13457) |
 | Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | [Paper](https://hexagonmath.org/2612.13449) |
+| Many accurate traces: the exact limit for written records | [Challenge](Challenge/TracesSupremum.lean) | the same file as the proof | [TracesSupremum.lean](TracesSupremum.lean) | [Paper](https://hexagonmath.org/2612.13449) |
 | The same local statistics, different entropy per site | [Challenge](Challenge/HiddenDisorder.lean) | the same file as the proof | [HiddenDisorder.lean](HiddenDisorder.lean) | [Paper](https://hexagonmath.org/2612.13452) |
+| The same local statistics: the input from sequences of graphs | [Challenge](Challenge/DisorderInput.lean) | the same file as the proof | [DisorderInput.lean](DisorderInput.lean) | [Paper](https://hexagonmath.org/2612.13452) |
 | What ancestry at linked positions reveals about a neighboring community | [Challenge](Challenge/LinkedAncestry.lean) | the same file as the proof | [LinkedAncestry.lean](LinkedAncestry.lean) | [Paper](https://hexagonmath.org/2612.13458) |
+| Linked ancestry: what one position leaves open, and rates that change in steps | [Challenge](Challenge/AncestrySteps.lean) | the same file as the proof | [AncestrySteps.lean](AncestrySteps.lean) | [Paper](https://hexagonmath.org/2612.13458) |
 | Magnetic heat that stays as resistance vanishes | [Challenge](Challenge/MagneticHeat.lean) | the same file as the proof | [MagneticHeat.lean](MagneticHeat.lean) | [Paper](https://hexagonmath.org/2612.13455) |
 | How independence in small groups protects wave energies | [Challenge](Challenge/WaveGroups.lean) | the same file as the proof | [WaveGroups.lean](WaveGroups.lean) | [Paper](https://hexagonmath.org/2612.13454) |
+| Wave energies: the full equation and the initial rate | [Challenge](Challenge/WavesFull.lean) | the same file as the proof | [WavesFull.lean](WavesFull.lean) | [Paper](https://hexagonmath.org/2612.13454) |
 | When relaxation modes force lasting heat | [Challenge](Challenge/LastingHeat.lean) | the same file as the proof | [LastingHeat.lean](LastingHeat.lean) | |
 | How many family lines reveal the total size of several communities | [Challenge](Challenge/FamilyLines.lean) | the same file as the proof | [FamilyLines.lean](FamilyLines.lean) | [Paper](https://hexagonmath.org/2612.13456) |
+| Family lines: how many are needed at least | [Challenge](Challenge/LinesLower.lean) | the same file as the proof | [LinesLower.lean](LinesLower.lean) | [Paper](https://hexagonmath.org/2612.13456) |
 | When a few family lines are not enough | [Challenge](Challenge/FewLines.lean) | the same file as the proof | [FewLines.lean](FewLines.lean) | [Paper](https://hexagonmath.org/2612.13456) |
 | Gravity ripples that change how large things look but not where light goes | [Challenge](Challenge/GravityRipples.lean) | the same file as the proof | [GravityRipples.lean](GravityRipples.lean) | [Paper](https://hexagonmath.org/2612.13450) |
+| Gravity ripples: how much of the sky is affected | [Challenge](Challenge/RipplesShare.lean) | the same file as the proof | [RipplesShare.lean](RipplesShare.lean) | [Paper](https://hexagonmath.org/2612.13450) |
 | When an atom of another mass shows that forces act only between pairs | [Challenge](Challenge/OddAtom.lean) | the same file as the proof | [OddAtom.lean](OddAtom.lean) | [Paper](https://hexagonmath.org/2612.13453) |
 | What records and censuses reveal about lost family lines | [Challenge](Challenge/LostRecords.lean) | the same file as the proof | [LostRecords.lean](LostRecords.lean) | [Paper](https://hexagonmath.org/2612.13533) |
 | How far clumped matter can shift the average expansion when gravity is weak | [Challenge](Challenge/WeakFieldExpansion.lean) | the same file as the proof | [WeakFieldExpansion.lean](WeakFieldExpansion.lean) | [Paper](https://hexagonmath.org/2612.13534) |
@@ -395,8 +403,8 @@ others.
 it both ways and lose it to space. Only their total heat capacity is limited, by `C`, and no place may end up more than `A` times
 as warm as the average. The data are intervals for the average warming and upper limits for the stored heat at a few times.
 
-- `finite_threshold`: the exact test. If some model fits the warming readings with room to spare inside each interval, then the
-  eventual warming has no ceiling if and only if `A` is at least 1, at least every ratio of heating to storage limit, and at
+- `finite_threshold`: the exact test. If the warming intervals contain a point in the interior of the cone of possible responses
+  (exact readings are allowed), then the eventual warming has no ceiling if and only if `A` is at least 1, at least every ratio of heating to storage limit, and at
   least `1/√(Cβ)`, where the readings determine `β`. The heating may grow like a power of time.
 - `single_threshold` and `single_sharp`: the test for one reading of each kind, and the best ceiling when there is one.
 - `small_witnesses`: if there is no ceiling, then models with at most `2J+2` places already show it, for `J` warming readings.
@@ -418,6 +426,10 @@ Build it with `lake build WarmingCeiling`.
 
 Build it with `lake build ManyTraces`.
 
+[TracesSupremum.lean](TracesSupremum.lean) goes on from there. `traces_supremum`: over all such examples, the best possible
+guarantee for a written record has error 1 - 1/a for questions with a answers, and no single example reaches that number.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build TracesSupremum`.
+
 ## The same local statistics, different entropy per site
 
 [HiddenDisorder.lean](HiddenDisorder.lean) is about two sequences of growing finite spin systems with the same finite-range rule.
@@ -429,6 +441,11 @@ Build it with `lake build ManyTraces`.
 
 That such networks exist is a hypothesis here. It follows from recent preprints, which have not been refereed.
 Build it with `lake build HiddenDisorder`.
+
+[DisorderInput.lean](DisorderInput.lean) goes on from there. `input`: two sequences of graphs of degree at most three with
+the same local limit and different limits of the adjacency rank over the field with two elements give a parity rule with the difference
+in the number of solutions that `hidden_entropy` starts from. That such graphs exist remains a result of others, not proved here.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build DisorderInput`.
 
 ## What ancestry at linked positions reveals about a neighboring community
 
@@ -443,6 +460,11 @@ linked positions, up to a fixed time.
 - `models_exist`: the equations that define the laws have solutions for all rates of this kind.
 
 Build it with `lake build LinkedAncestry`.
+
+[AncestrySteps.lean](AncestrySteps.lean) goes on from there. `single_position`: from the ancestry times at
+one position alone, every small smooth change of one movement rate can be hidden by the other rates. `steps_identification`: for rates that
+are constant on finitely many pieces, one known spacing between the two positions determines the whole history, except at finitely many times.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build AncestrySteps`.
 
 ## Magnetic heat that stays as resistance vanishes
 
@@ -470,6 +492,12 @@ waves are random and only small groups of modes are known to look independent.
   definite rate, and the information needed for it is estimated from both sides.
 
 Build it with `lake build WaveGroups`.
+
+[WavesFull.lean](WavesFull.lean) goes on from there. `full_protection` gives the bounds of `four_mode_protection`
+and `even_mode_protection` for the equation without the cutoff, for any regular solutions whose coefficients depend measurably on the
+starting phases (their existence is a known theorem and not proved here). `initial_mean_rate`: if groups of four look independent, no mean
+intensity starts to change at time zero.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build WavesFull`.
 
 ## When relaxation modes force lasting heat
 
@@ -505,6 +533,11 @@ tree of a few people sampled today in one community is followed back in time. It
 
 Build them with `lake build FamilyLines FewLines`.
 
+[LinesLower.lean](LinesLower.lean) goes on from there. `lower_a`: D - 2 lines can't always tell D - 1 communities
+from D. `lower_b`: for d communities, half of d lines (rounded down) don't always determine the total size, even if all movement rates are
+the same. Both hold for all smaller numbers of lines with the same examples.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build LinesLower`.
+
 ## Gravity ripples that change how large things look but not where light goes
 
 [GravityRipples.lean](GravityRipples.lean) is about exact solutions of Einstein's vacuum equations with two symmetries, in which two gravity
@@ -518,6 +551,11 @@ waves cross and carry ripples of a small size `h`. They are compared with one sm
 
 The smooth spacetime isn't a vacuum: it contains light-like matter. That ripples can add up to such matter was known.
 Build it with `lake build GravityRipples`.
+
+[RipplesShare.lean](RipplesShare.lean) goes on from there. `stripe_fraction_tendsto` gives the limiting share of the sky
+for each of the two kinds of stripes. By `almost_whole_sky` the stripes can cover more than any given fraction below 1 of the sky, and by
+`distance_not_tendstoInMeasure` the distances don't converge in measure. `patches_solidAngle` is the size of the two patches of sky.
+GPT-6.3 Astra wrote the statement and the Lean proof, and GPT-6.2 Sol criticized the statement. Build it with `lake build RipplesShare`.
 
 ## When an atom of another mass shows that forces act only between pairs
 
