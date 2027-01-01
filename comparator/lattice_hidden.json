@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.LatticeHidden",
+  "solution_module": "LatticeHidden",
+  "theorem_names": [
+    "LatticeHidden.diverging_budget_suffices",
+    "LatticeHidden.poisson_tail_le",
+    "LatticeHidden.one_window_forces_divergence",
+    "LatticeHidden.concealment_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

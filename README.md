@@ -5,7 +5,8 @@ same statements. The longer proof lives in its own module. (The challenge files 
 `FewLines.lean`, `QuakeMoments.lean`, `QuakeCurves.lean` and `WeakFieldMeans.lean` also import the modules `LostLineages`,
 `FamilyLines`, `QuakeTiming`, `QuakeMoments` and `WeakFieldExpansion`, for the definitions.
 `TracesSupremum.lean`, `DisorderInput.lean`, `RipplesShare.lean`, `LinesLower.lean`, `WavesFull.lean`, `AncestrySteps.lean`
-each import the module that comes just before them in the table.)
+each import the module that comes just before them in the table, and `LatticeSampling.lean` and `LatticeHidden.lean`
+import `LatticePaths`.)
 
 | Problem | Statements | Solution | Proof | More |
 | --- | --- | --- | --- | --- |
@@ -24,6 +25,8 @@ each import the module that comes just before them in the table.)
 | Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | The best path through a random grid and its closest rivals | [Challenge](Challenge/LatticePaths.lean) | the same file as the proof | [LatticePaths.lean](LatticePaths.lean) | |
+| How much must stay hidden so that the rivals of the best path stay unpredictable | [Challenge](Challenge/LatticeHidden.lean) | the same file as the proof | [LatticeHidden.lean](LatticeHidden.lean) | |
+| The chance that a path drawn by its reward is the best one | [Challenge](Challenge/LatticeSampling.lean) | the same file as the proof | [LatticeSampling.lean](LatticeSampling.lean) | |
 | When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | [Paper](https://hexagonmath.org/2612.13457) |
 | Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | [Paper](https://hexagonmath.org/2612.13449) |
 | Many accurate traces: the exact limit for written records | [Challenge](Challenge/TracesSupremum.lean) | the same file as the proof | [TracesSupremum.lean](TracesSupremum.lean) | [Paper](https://hexagonmath.org/2612.13449) |
@@ -421,6 +424,18 @@ GPT-6.3 Astra found the proof and wrote the statement and the Lean proof. GPT-6.
 Fable 5.2 checked parts of the argument before, and Claude Opus 5.6 joined the two halves and added the short proof of `spectrum_borel`. The proof is in [Spectrum.lean](LatticePaths/Spectrum.lean), [Bridges.lean](LatticePaths/Bridges.lean) and
 [Gaps.lean](LatticePaths/Gaps.lean). [A separate workflow](.github/workflows/lattice-paths.yml) builds it and runs the comparator on
 [lattice_paths.json](comparator/lattice_paths.json). Build it with `lake build LatticePaths`.
+
+[LatticeHidden.lean](LatticeHidden.lean) goes on from there. Someone who sees the whole grid hides at most k(n) rewards and publishes everything else, the best path, its score and the hidden places
+included. The places can be chosen so that the law of the rivals' losses, given all that, still tends to the same limit, if and only if
+k(n) tends to infinity, however slowly. With at most k hidden rewards the distance is at least the chance that a Poisson number of mean K/2 is larger than k.
+The result was found by GPT-6.3 Astra in the ChatGPT app. GPT-6.3 Astra also wrote the statement and the Lean proof, and GPT-6.2 Sol
+criticized the statement. The comparator checks it with [lattice_hidden.json](comparator/lattice_hidden.json). Build it with `lake build LatticeHidden`.
+
+[LatticeSampling.lean](LatticeSampling.lean) goes on from there. If a path is drawn with probability proportional to exp(c·n·reward), the chance that it is the best path, averaged over the grids, tends to
+2^(−1/(2c)), which is 1/√2 for c = 1. The mean of the logarithm of the relative partition function tends to π²/(24c), all its transforms
+converge, and the total weight of all far paths is bounded uniformly in the size of the grid. After42 had proposed the limit for c = 1.
+The result was found by GPT-6.3 Astra in the ChatGPT app. GPT-6.3 Astra also wrote the statement and the Lean proof, and GPT-6.2 Sol
+criticized the statement. The comparator checks it with [lattice_sampling.json](comparator/lattice_sampling.json). Build it with `lake build LatticeSampling`.
 
 ## When readings can't put a ceiling on future warming
 

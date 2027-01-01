@@ -27,7 +27,9 @@ jobs:
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           build: true
-          build-args: LatticePaths Challenge.LatticePaths
+          build-args: LatticePaths Challenge.LatticePaths LatticeSampling Challenge.LatticeSampling LatticeHidden Challenge.LatticeHidden
           test: false
           lint: false
       - run: scripts/comparator.sh comparator/lattice_paths.json
+      - run: scripts/comparator.sh comparator/lattice_sampling.json
+      - run: scripts/comparator.sh comparator/lattice_hidden.json

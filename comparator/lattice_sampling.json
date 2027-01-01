@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge.LatticeSampling",
+  "solution_module": "LatticeSampling",
+  "theorem_names": [
+    "LatticeSampling.relZ_bound",
+    "LatticeSampling.uniform_tail_bound",
+    "LatticeSampling.uniform_tail_vanishes",
+    "LatticeSampling.relZ_transform_limit",
+    "LatticeSampling.winner_prob_eq",
+    "LatticeSampling.mean_inv_relZ_limit",
+    "LatticeSampling.sampled_winner_limit",
+    "LatticeSampling.sampled_winner_unit_limit",
+    "LatticeSampling.mean_log_relZ_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -131,3 +131,9 @@ name = "AncestrySteps"
 
 [[lean_lib]]
 name = "LatticePaths"
+
+[[lean_lib]]
+name = "LatticeSampling"
+
+[[lean_lib]]
+name = "LatticeHidden"
