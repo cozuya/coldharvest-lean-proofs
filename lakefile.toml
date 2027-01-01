@@ -128,3 +128,6 @@ name = "WavesFull"
 
 [[lean_lib]]
 name = "AncestrySteps"
+
+[[lean_lib]]
+name = "LatticePaths"

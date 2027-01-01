@@ -23,6 +23,7 @@ each import the module that comes just before them in the table.)
 | Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
+| The best path through a random grid and its closest rivals | [Challenge](Challenge/LatticePaths.lean) | the same file as the proof | [LatticePaths.lean](LatticePaths.lean) | |
 | When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | [Paper](https://hexagonmath.org/2612.13457) |
 | Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | [Paper](https://hexagonmath.org/2612.13449) |
 | Many accurate traces: the exact limit for written records | [Challenge](Challenge/TracesSupremum.lean) | the same file as the proof | [TracesSupremum.lean](TracesSupremum.lean) | [Paper](https://hexagonmath.org/2612.13449) |
@@ -396,6 +397,29 @@ scheduling, human scores, queues and long links. These start from questions
 [Can AI Propose Interesting Research Questions?](https://after42.org/research/can-ai-propose-interesting-research-questions/),
 October 2026. GPT-6.3 Astra wrote the first two Lean proofs, and Claude Opus 5.6 wrote the
 others.
+
+## The best path through a random grid and its closest rivals
+
+[LatticePaths.lean](LatticePaths.lean) is about a square grid with an independent random reward at every point, exponential with mean
+one. A path goes from one corner to the opposite one with steps to the right and up, and collects the rewards on its way. How far
+behind the best path are its closest rivals? This is question
+[math-19](https://after42.org/questions.html#q=math-19) of the AI system After42 (CC BY 4.0), and the answer is yes, as its notes predict.
+
+- `spectrum`: multiply all the gaps by the size `n` of the grid. As `n` grows, they look like the sums of all finite subsets of a
+  Poisson process with rate 1/2. Each rival is the best path with a few independent small detours, and the costs of the detours add up.
+- `gaps_law`: the input for it. There are arbitrarily small `t` such that, on large grids, the best alternative at a step of the best
+  path costs at most `t` for about a fraction `t/4` of the steps. The average error of this share, divided by `t`, is as small as you like.
+- `spectrum_of_gaps`: `gaps_law` implies `spectrum`.
+
+The limit is stated with the joint laws of the sums of finitely many continuous test functions with compact support. By a standard
+theorem (Kallenberg) this is convergence in distribution of the random measures. J. B. Martin, A. Sly and L. Zhang describe the
+surroundings of the best path in [Convergence of the environment seen from geodesics in exponential last-passage
+percolation](https://arxiv.org/abs/2106.05242); the first proof used their theorem, and the proof here replaces it by a direct argument.
+
+GPT-6.3 Astra found the proof and wrote the statement and the Lean proof. GPT-6.2 Sol criticized the statement. Both of them and Claude
+Fable 5.2 checked parts of the argument before. The proof is in [Spectrum.lean](LatticePaths/Spectrum.lean), [Bridges.lean](LatticePaths/Bridges.lean) and
+[Gaps.lean](LatticePaths/Gaps.lean). [A separate workflow](.github/workflows/lattice-paths.yml) builds it and runs the comparator on
+[lattice_paths.json](comparator/lattice_paths.json). Build it with `lake build LatticePaths`.
 
 ## When readings can't put a ceiling on future warming
 

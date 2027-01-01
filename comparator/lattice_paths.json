@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge.LatticePaths",
+  "solution_module": "LatticePaths",
+  "theorem_names": [
+    "LatticePaths.spectrum_of_gaps",
+    "LatticePaths.gaps_law",
+    "LatticePaths.spectrum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
