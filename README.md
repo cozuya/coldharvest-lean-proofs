@@ -24,9 +24,9 @@ import `LatticePaths`.)
 | Using every human score twice | [Challenge](Challenge/ReuseScores.lean) | the same file as the proof | [ReuseScores.lean](ReuseScores.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Queues behind a slow station that keeps moving | [Challenge](Challenge/MovingBottleneck.lean) | the same file as the proof | [MovingBottleneck.lean](MovingBottleneck.lean) | [Paper](https://hexagonmath.org/2612.12700) |
 | Random walks on networks with very long links | [Challenge](Challenge/LongLinks.lean) | the same file as the proof | [LongLinks.lean](LongLinks.lean) | [Paper](https://hexagonmath.org/2612.12700) |
-| The best path through a random grid and its closest rivals | [Challenge](Challenge/LatticePaths.lean) | the same file as the proof | [LatticePaths.lean](LatticePaths.lean) | |
-| How much must stay hidden so that the rivals of the best path stay unpredictable | [Challenge](Challenge/LatticeHidden.lean) | the same file as the proof | [LatticeHidden.lean](LatticeHidden.lean) | |
-| The chance that a path drawn by its reward is the best one | [Challenge](Challenge/LatticeSampling.lean) | the same file as the proof | [LatticeSampling.lean](LatticeSampling.lean) | |
+| The best path through a random grid and its closest rivals | [Challenge](Challenge/LatticePaths.lean) | the same file as the proof | [LatticePaths.lean](LatticePaths.lean) | [Paper](https://hexagonmath.org/2701.00903) |
+| How much must stay hidden so that the rivals of the best path stay unpredictable | [Challenge](Challenge/LatticeHidden.lean) | the same file as the proof | [LatticeHidden.lean](LatticeHidden.lean) | [Paper](https://hexagonmath.org/2701.00903) |
+| The chance that a path drawn by its reward is the best one | [Challenge](Challenge/LatticeSampling.lean) | the same file as the proof | [LatticeSampling.lean](LatticeSampling.lean) | [Paper](https://hexagonmath.org/2701.00903) |
 | When readings can't put a ceiling on future warming | [Challenge](Challenge/WarmingCeiling.lean) | the same file as the proof | [WarmingCeiling.lean](WarmingCeiling.lean) | [Paper](https://hexagonmath.org/2612.13457) |
 | Many accurate traces, no single written record | [Challenge](Challenge/ManyTraces.lean) | the same file as the proof | [ManyTraces.lean](ManyTraces.lean) | [Paper](https://hexagonmath.org/2612.13449) |
 | Many accurate traces: the exact limit for written records | [Challenge](Challenge/TracesSupremum.lean) | the same file as the proof | [TracesSupremum.lean](TracesSupremum.lean) | [Paper](https://hexagonmath.org/2612.13449) |
