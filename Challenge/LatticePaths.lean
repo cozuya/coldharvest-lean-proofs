@@ -104,4 +104,12 @@ theorem spectrum (d : ℕ) (f : Fin d → C_c(ℝ≥0, ℝ)) :
       (fun n => (weightLaw n).toMeasure) (windowLaw K).toMeasure := by
   sorry
 
+/-- The same convergence on every Borel set of values, not only on continuity sets. -/
+theorem spectrum_borel (d : ℕ) (f : Fin d → C_c(ℝ≥0, ℝ)) (s : Set (Fin d → ℝ))
+    (hs : MeasurableSet s) :
+    let K := windowEnd f
+    Tendsto (fun n : ℕ => (weightLaw n).toMeasure (gridSums f n ⁻¹' s)) atTop
+      (nhds ((windowLaw K).toMeasure (poissonSums K f ⁻¹' s))) := by
+  sorry
+
 end LatticePaths

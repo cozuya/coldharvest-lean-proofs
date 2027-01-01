@@ -407,6 +407,7 @@ behind the best path are its closest rivals? This is question
 
 - `spectrum`: multiply all the gaps by the size `n` of the grid. As `n` grows, they look like the sums of all finite subsets of a
   Poisson process with rate 1/2. Each rival is the best path with a few independent small detours, and the costs of the detours add up.
+- `spectrum_borel`: the probabilities converge for every Borel set of values, not only for the sets that convergence in law covers.
 - `gaps_law`: the input for it. There are arbitrarily small `t` such that, on large grids, the best alternative at a step of the best
   path costs at most `t` for about a fraction `t/4` of the steps. The average error of this share, divided by `t`, is as small as you like.
 - `spectrum_of_gaps`: `gaps_law` implies `spectrum`.
@@ -417,7 +418,7 @@ surroundings of the best path in [Convergence of the environment seen from geode
 percolation](https://arxiv.org/abs/2106.05242); the first proof used their theorem, and the proof here replaces it by a direct argument.
 
 GPT-6.3 Astra found the proof and wrote the statement and the Lean proof. GPT-6.2 Sol criticized the statement. Both of them and Claude
-Fable 5.2 checked parts of the argument before. The proof is in [Spectrum.lean](LatticePaths/Spectrum.lean), [Bridges.lean](LatticePaths/Bridges.lean) and
+Fable 5.2 checked parts of the argument before, and Claude Opus 5.6 joined the two halves and added the short proof of `spectrum_borel`. The proof is in [Spectrum.lean](LatticePaths/Spectrum.lean), [Bridges.lean](LatticePaths/Bridges.lean) and
 [Gaps.lean](LatticePaths/Gaps.lean). [A separate workflow](.github/workflows/lattice-paths.yml) builds it and runs the comparator on
 [lattice_paths.json](comparator/lattice_paths.json). Build it with `lake build LatticePaths`.
 
